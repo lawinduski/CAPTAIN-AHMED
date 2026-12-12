@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAPTAIN AHMED | Travel, Visa & C.G.T Institute</title>
+  <meta name="description" content="Captain Ahmed — Travel, Visa & C.G.T Institute, Duhok">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <noscript><style>body{opacity:1!important}</style></noscript>
+  <script>setTimeout(function(){document.documentElement.classList.add("ready")},3000)</script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#home">
+        <span class="mark">CA</span>
+        <span class="brand-text"><strong>CAPTAIN AHMED</strong><small>Travel, Visa &amp; C.G.T Institute</small></span>
+      </a>
+      <div class="tools">
+        <div class="langs" role="group" aria-label="Language">
+          <button type="button" data-lang="ku" aria-pressed="true">کوردی</button>
+          <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" id="menuBtn" class="btn btn-ghost menu-btn" aria-expanded="false" aria-controls="menu">
+          <span class="bars" aria-hidden="true"></span><span data-i18n="menu.btn"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="menu" class="menu" hidden>
+    <ul class="wrap">
+      <li><a href="#home" data-i18n="nav.home"></a></li>
+      <li><a href="#travel" data-i18n="nav.travel"></a></li>
+      <li><a href="#visa" data-i18n="nav.visa"></a></li>
+      <li><a href="#germany" data-i18n="nav.germany"></a></li>
+      <li><a href="#institute" data-i18n="nav.institute"></a></li>
+      <li><a href="#booking" data-portal-link="institute" data-i18n="nav.register"></a></li>
+      <li><a href="#tracking" data-i18n="nav.track"></a></li>
+      <li><a href="#booking" data-portal-link="travel" data-i18n="nav.booking"></a></li>
+      <li><a href="#contact" data-i18n="nav.contact"></a></li>
+      <li><a href="#about" data-i18n="nav.about"></a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 data-i18n="hero.title"></h1>
+          <p class="lead" data-i18n="hero.text"></p>
+          <div class="cta"><a class="btn btn-gold" href="#booking" data-portal-link="travel" data-i18n="nav.booking"></a></div>
+        </div>
+
+        <aside id="tracking" class="ticket">
+          <div class="ticket-top">
+            <h2 data-i18n="nav.track"></h2>
+            <p class="hint" data-i18n="track.hint"></p>
+          </div>
+          <form id="trackForm" class="ticket-bottom form" novalidate>
+            <label><span data-i18n="track.code"></span>
+              <input name="code" dir="ltr" required maxlength="20" autocomplete="off" autocapitalize="characters"></label>
+            <label><span data-i18n="track.phone"></span>
+              <input name="phone" type="tel" dir="ltr" required maxlength="20" autocomplete="tel"></label>
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn-gold" type="submit" data-i18n="track.btn"></button>
+            <div id="trackResult" class="track-result" hidden aria-live="polite"></div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="travel"><div class="wrap">
+      <header class="sec-head"><h2 data-i18n="nav.travel"></h2></header>
+      <div id="travelGrid" class="grid"><p class="empty" data-i18n="state.loading"></p></div>
+    </div></section>
+
+    <section id="visa"><div class="wrap">
+      <header class="sec-head"><h2 data-i18n="nav.visa"></h2></header>
+      <div id="visaGrid" class="grid"></div>
+    </div></section>
+
+    <section id="germany"><div class="wrap">
+      <header class="sec-head"><h2 data-i18n="nav.germany"></h2></header>
+      <div id="germanyGrid" class="grid"></div>
+    </div></section>
+
+    <section id="institute"><div class="wrap">
+      <header class="sec-head"><h2 data-i18n="nav.institute"></h2></header>
+      <div id="instituteGrid" class="grid"><p class="empty" data-i18n="state.loading"></p></div>
+    </div></section>
+
+    <section id="booking"><div class="wrap">
+      <header class="sec-head"><h2 data-i18n="nav.booking"></h2></header>
+      <form id="bookingForm" class="form panel" novalidate>
+        <div class="seg">
+          <button type="button" class="on" data-portal="travel" data-i18n="bk.travel"></button>
+          <button type="button" data-portal="institute" data-i18n="nav.register"></button>
+        </div>
+        <label><span data-i18n="bk.name"></span><input name="name" required maxlength="80" autocomplete="name"></label>
+        <label><span data-i18n="bk.phone"></span><input name="phone" type="tel" dir="ltr" required maxlength="20" autocomplete="tel"></label>
+        <label><span data-i18n="bk.service"></span><select id="bkService" name="service" required></select></label>
+        <label><span data-i18n="bk.details"></span><textarea name="details" rows="3" maxlength="500"></textarea></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-gold" type="submit" data-i18n="bk.send"></button>
+      </form>
+    </div></section>
+
+    <section id="contact"><div class="wrap">
+      <header class="sec-head"><h2 data-i18n="nav.contact"></h2></header>
+      <form id="contactForm" class="form panel" novalidate>
+        <label><span data-i18n="bk.name"></span><input name="name" required maxlength="80" autocomplete="name"></label>
+        <label><span data-i18n="bk.phone"></span><input name="phone" type="tel" dir="ltr" maxlength="20" autocomplete="tel"></label>
+        <label><span data-i18n="ct.msg"></span><textarea name="content" rows="4" required maxlength="1000"></textarea></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-gold" type="submit" data-i18n="ct.send"></button>
+      </form>
+    </div></section>
+
+    <section id="about"><div class="wrap">
+      <header class="sec-head"><h2 data-i18n="nav.about"></h2></header>
+      <p class="lead" data-i18n="about.text"></p>
+      <p data-i18n="about.address"></p>
+      <p dir="ltr" class="phones"><a href="tel:+9647505559095">0750 555 9095</a> <a href="tel:+9647505559094">0750 555 9094</a> <a href="tel:+9647505559093">0750 555 9093</a></p>
+    </div></section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><small data-i18n="footer.rights"></small></div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

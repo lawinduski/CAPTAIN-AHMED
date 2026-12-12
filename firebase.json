@@ -1,0 +1,18 @@
+{
+  "firestore": { "rules": "security/firestore.rules" },
+  "storage": { "rules": "security/storage.rules" },
+  "functions": [{ "source": "backend/functions", "codebase": "default" }],
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "**/.*", "backend/**", "security/**", "README.md", ".env.example", "**/node_modules/**"],
+    "headers": [
+      { "source": "**", "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" } ] },
+      { "source": "ca-09d50d12c310/**", "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "no-store" } ] }
+    ]
+  }
+}
