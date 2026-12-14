@@ -1,0 +1,95 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- who is who ----------
+    // Every owner/admin has one document in "admins" (document id = their login UID).
+    // role: "owner" or "admin" | active: true/false | perms: offers, bookings, visas, messages, bans
+    function signedIn() { return request.auth != null; }
+    function adminDoc() { return get(/databases/$(database)/documents/admins/$(request.auth.uid)).data; }
+    function isActive() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && adminDoc().active == true;
+    }
+    function isOwner() { return isActive() && adminDoc().role == 'owner'; }
+    function can(p) { return isOwner() || (isActive() && adminDoc().perms.get(p, false) == true); }
+    function text(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+
+    // ---------- owner + admins ----------
+    // Only the owner changes this list, never his own record, and the dashboard can only create role "admin".
+    match /admins/{uid} {
+      allow get: if (signedIn() && request.auth.uid == uid) || isOwner();
+      allow list: if isOwner();
+      allow create: if isOwner() && request.auth.uid != uid && request.resource.data.role == 'admin';
+      allow update: if isOwner() && request.auth.uid != uid && resource.data.role == 'admin' && request.resource.data.role == 'admin';
+      allow delete: if isOwner() && request.auth.uid != uid && resource.data.role == 'admin';
+    }
+
+    // ---------- public offers (travel groups and courses) ----------
+    match /offers/{id} {
+      allow read: if true;
+      allow create, update, delete: if can('offers');
+    }
+
+    // ---------- bookings and registrations: anyone can SEND, only staff can read ----------
+    match /bookings/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['portal', 'name', 'phone', 'serviceLabel', 'details', 'deviceId', 'submittedAt', 'createdAt', 'status'])
+        && request.resource.data.portal in ['travel', 'institute']
+        && text(request.resource.data.name, 2, 80)
+        && text(request.resource.data.phone, 7, 20)
+        && text(request.resource.data.serviceLabel, 1, 200)
+        && text(request.resource.data.details, 0, 700)
+        && text(request.resource.data.deviceId, 0, 30)
+        && text(request.resource.data.submittedAt, 0, 40)
+        && request.resource.data.createdAt is number
+        && request.resource.data.status == 'new';
+      allow read, delete: if can('bookings');
+      allow update: if can('bookings')
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new', 'contacted', 'done', 'rejected'];
+    }
+
+    // ---------- contact messages ----------
+    match /messages/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'phone', 'content', 'deviceId', 'submittedAt', 'createdAt'])
+        && text(request.resource.data.name, 2, 80)
+        && text(request.resource.data.phone, 0, 20)
+        && text(request.resource.data.content, 2, 1000)
+        && text(request.resource.data.deviceId, 0, 30)
+        && text(request.resource.data.submittedAt, 0, 40)
+        && request.resource.data.createdAt is number;
+      allow read, delete: if can('messages');
+    }
+
+    // ---------- visa files ----------
+    // "visas" = full record (name...) for staff only.
+    match /visas/{code} {
+      allow read, write: if can('visas');
+    }
+    // "visa_public" = status copy for customers. One code can be opened, the list cannot be read.
+    match /visa_public/{code} {
+      allow get: if true;
+      allow list, write: if can('visas');
+    }
+
+    // ---------- blocked devices / phones ----------
+    match /banned_users/{id} {
+      allow get: if true;
+      allow list, write: if can('bans');
+    }
+
+    // ---------- change history: written by staff, readable by the owner only, never edited ----------
+    match /audit_logs/{id} {
+      allow read: if isOwner();
+      allow create: if isActive()
+        && request.resource.data.keys().hasOnly(['actor', 'action', 'target', 'at', 'atText'])
+        && request.resource.data.actor == request.auth.token.email
+        && text(request.resource.data.action, 1, 80)
+        && text(request.resource.data.target, 0, 120)
+        && request.resource.data.at is number
+        && text(request.resource.data.atText, 0, 40);
+      allow update, delete: if false;
+    }
+  }
+}

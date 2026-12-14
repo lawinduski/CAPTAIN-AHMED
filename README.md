@@ -1,44 +1,56 @@
-# CAPTAIN AHMED — Travel, Visa & C.G.T Institute
+# CAPTAIN AHMED — ڕێنمایی (Kurdish, simple)
 
-Public site + hidden admin dashboard (HTML/CSS/vanilla JS modules, Firebase).
+## فایلەکان
+```
+index.html            ← پەڕەیا سەرەکی (HTML)
+css/style.css         ← ڕەنگ و ستایل
+js/ui.js              ← مێنیو، فۆرمەکان، QR، ڕێکخستنەکان (WhatsApp و کلیلا ئەدمینی)
+js/app.js             ← بەشا گشتی: ئۆفەر، حجز + WhatsApp، نامە، پشکنینا ڤیزایێ
+js/admin.js           ← چوونە ژوور، ئۆنەر/ئەدمین، داشبۆرد
+js/core.js            ← پەیوەندی Firebase
+js/i18n.js            ← گوهۆڕینا زمانی
+js/exam.js            ← ئەزموونا زمانی
+translations/         ← ku.js (بادینی) ar.js (عەرەبی) en.js (ئینگلیزی)
+firestore.rules       ← یاسایێن پاراستنا داتابەیسێ
+firebase.json         ← ڕێکخستنا Hosting
+assets/logo.png       ← لۆگۆکەت لێرە دابنێ
+```
 
-## Structure
-- `index.html`, `css/`, `js/`, `translations/` — public site (3 languages: Badini default, Arabic, English; RTL/LTR; no reload)
-- `ca-09d50d12c310/` — **hidden admin dashboard** (not linked anywhere, noindex, no-store). Admin texts: `translations/*.admin.js`
-- `services/` — Firebase init, offers/bookings/messages access, visa lookup client
-- `security/firestore.rules`, `security/storage.rules`
-- `backend/functions/` — `trackVisa` (public, code + phone, rate limited) and admin functions `saveVisa`, `bulkVisaStatus`, `deleteVisa`, `listStaff`, `createStaff`, `updateStaff`
-- `firebase.json`, `.env.example`
+## دانانا داتابەیسێ (یەکجار، ٦ هەنگاڤ)
+پڕۆژەیێ Firebase یێ `captain-ahmed` یێ هەی؛ ل https://console.firebase.google.com ڤەکە.
 
-## How the owner and admins get in
-1. Open `https://YOUR-DOMAIN/ca-09d50d12c310/` — it looks like a plain 404 page.
-2. Click the small (c) mark **5 times quickly** — the sign-in form appears.
-3. Sign in with email + password. Only accounts with an `owner` or `admin` role get through; anyone else is signed out immediately.
+1. **Authentication** → Sign-in method → **Email/Password** چالاک بکە (ئەگەر نەبوو).
+2. **Authentication → Users → Add user**: ئیمەیڵ و پاسوۆردێ خۆ (خودانێ وێبسایتی) دروست بکە. پاشی **User UID** ـا وی کۆپی بکە.
+3. **Firestore Database**: ئەگەر نەهاتیە دروستکرن، Create database (Production mode) هەلبژێرە.
+4. خودانێ یەکەم ب دەست دروست بکە: Firestore → **Start collection** → ناڤ: `admins` → Document ID = **UID** ـا هەنگاڤا ٢ و ڤان خانەیان بنڤیسە:
+   - `email` (string) = ئیمەیڵا تە
+   - `role` (string) = `owner`
+   - `active` (boolean) = `true`
+   - `perms` (map) = `offers`, `bookings`, `visas`, `messages`, `bans` هەمی (boolean) = `true`
+5. Firestore → **Rules** → هەمی ناڤەڕۆکا `firestore.rules` لێ بنێرە → **Publish**.
+6. وێبسایتی بلند بکە: `firebase deploy` (Hosting) یان فایلان ل Hosting ـێ بارکە. بۆ تاقیکرنا ل کۆمپیوتەرێ ب **VS Code → Live Server** ڤەکە (ب دووجار کلیکا ل index.html کار ناکەت چونکە JavaScript Modules پێدڤی ب سێرڤەرە).
 
-**Change the folder name to your own secret** (rename the folder AND the `source` of the second header rule in `firebase.json`). Never put the URL on the public site or in robots.txt.
-The hidden URL and knock only make the door hard to find. Real protection is the role claims, Firestore/Storage rules and Cloud Functions. Use long unique passwords and turn on 2-step verification (MFA) for the owner account in Firebase Auth.
-Sessions end when the tab closes or after 30 idle minutes. After 5 wrong attempts the form locks for 5 minutes (on top of Firebase's own throttling).
+## چوونە ژوور
+- ل سەر **لۆگۆ ٥ جاران ب لەز کلیک بکە** یان ئەڤ لینکە ڤەکە: `https://وێبسایتا-تە/?key=ea4c7ac40e`
+- کلیلا لینکی ل `js/ui.js` بگۆڕە ب خۆ (CA_CONFIG.adminKey).
+- ئەڤ شاردنەوە تەنها ڕێگەیە؛ پاراستنا ڕاستەقینە ل `firestore.rules` یە: بێ ئیمەیڵ+پاسوۆرد و بێ تۆمارکرن د `admins` دا کەس ناچیتە ژوور و چ داتا نابینیت.
 
-## Roles
-- **owner** — everything, including creating admins, choosing their permissions, disabling them, deleting records, reading the audit log. The owner role can only be set with `scripts/set-owner.js`; the dashboard can never create or change an owner.
-- **admin** — only the sections granted by the owner (`offers`, `bookings`, `visas`, `messages`). Cannot delete bookings/messages/visas, cannot manage admins.
-- Permission changes made through functions are checked live. Direct Firestore access follows the token, so a removed permission can take up to 1 hour to expire in the browser unless the admin is disabled (which also revokes their refresh tokens).
+## ئۆنەر و ئەدمینان
+- **ئۆنەر** (تو): هەمی شتان دکەی، ئەدمینان زێدە دکەی، دەسەڵاتان دیار دکەی، دەتوانی ڕایانگری یان ژێبری، و مێژووی گوهۆڕینان دبینی.
+- **ئەدمین**: تەنها ئەو بەشانە دبینیت کو ئۆنەر دایە وی (ئۆفەر، حجز، ڤیزا، نامە، باندکرن). نەشێت ئەدمینان بگۆڕیت یان ببیتە ئۆنەر.
+- ل داشبۆردێ: تاب **👥 ئەدمین و دەسەڵات** → ئیمەیڵ + پاسوۆرد + دەسەڵات → **دروستکرنا ئەدمین**.
+- ئەدمینەکێ ڕاگرتن/ژێبرن ل هەمان تابێ دبیت و یەکسەر کار دکەت.
 
-## Deploy (order matters)
-1. Firebase console → Authentication → Settings → User actions: **turn off "Enable create (sign-up)"**. Keep Email/Password enabled.
-2. `cd backend/functions && npm install`
-3. `firebase deploy --only functions`
-4. Create your account in Authentication (Users → Add user), then `node scripts/set-owner.js you@example.com` (needs `GOOGLE_APPLICATION_CREDENTIALS`)
-5. **Old visa files**: open each in the dashboard (Visas → Edit), add the customer's phone number and save. Lookups fail for files without a phone, on purpose.
-6. `firebase deploy --only firestore:rules,storage`  (the old rules are replaced; clients can no longer write `visas` or read it directly)
-7. `firebase deploy --only hosting`
-Run locally with `npx serve .` (ES modules need http).
+## ڤیزا
+- پێشتر مەلەفێن ڤیزایێ هەبن: ب ئۆنەر بچە ژوور → تاب ڤیزا → **🔄 هاوکاتکرنا مەلەفێن کەڤن** یەکجار.
+- کۆدا بەتاڵ = سیستەم کۆدەکا ڕاندۆمی دروست دکەت (نموونە CA-7KQ2MX).
+- کڕیار تەنها **دۆخ، جۆر، تێبینی و دەمێ ئاپدەیتی** دبینیت. ناڤ و ژمارە ب چ شێوەیی ناگەهنە کڕیاری.
 
-## Visa tracking
-Customers need the private code AND the phone number on the file. Only status, visa type, public note and (when it really exists) the last-update date are returned. Codes are generated server-side (`CA-` + 6 characters, no look-alike letters). Phone-number OTP by SMS is not included: it needs an SMS provider and Firebase's paid plan.
+## تۆمارکرن
+کاتێ کەسەک ناڤێ خۆ تۆمار دکەت یان حجز دکەت: زانیاری ل داتابەیسێ دهێتە خەزنکرن و **WhatsApp ڤەدبیت** ب نامەیەکا ئامادەکری بۆ ژمارا ل `js/ui.js`.
 
-## Not done yet
-Coupons, C.G.T teachers/students records, the language exam (still only in the old file), App Check, CSP header, backup/restore plan, auto-translation checks by a native reader.
+## باکئەپ
+Firestore → (Google Cloud) **Scheduled backups** چالاک بکە، یان جارجار Export بکە.
 
-## Verification status
-Only syntax checks and translation-key checks were run (all JS files parse; ku/ar/en have identical key sets). Nothing has run against the real Firebase project: test sign-in, each dashboard section, the rules and the functions on a staging project before going live.
+## چ نەهاتیە وەرگێڕان
+بەشێ ئەدمین و ئەزموونا زمانی هەر بادینی ماونە. ئۆفەر ب زمانێ نڤیسینێ دهێن، بۆ عەرەبی/ئینگلیزی ل فۆرما ئۆفەرێ `🌐 وەرگێڕان` پڕ بکە.

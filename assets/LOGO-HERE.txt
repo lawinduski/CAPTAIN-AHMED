@@ -1,0 +1,2 @@
+Put your logo here as logo.png (square, transparent background works best).
+The site shows it automatically in the top bar and the footer.
