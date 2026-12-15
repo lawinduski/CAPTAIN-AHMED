@@ -4,12 +4,12 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/11.6.0/firebase
 import { getAuth } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAP9P67ks2G-OAMQTlnCehvLHdWncLFWdY",
-  authDomain: "captain-ahmed-26387.firebaseapp.com",
-  projectId: "captain-ahmed-26387",
-  storageBucket: "captain-ahmed-26387.firebasestorage.app",
-  messagingSenderId: "577452968227",
-  appId: "1:577452968227:web:2fe9e9de94fbd75d692496"
+  apiKey: "AIzaSyB5m0M5gs-GH3cSXUve90qoFIEcKHjeyBc",
+  authDomain: "captain-ahmed-5495b.firebaseapp.com",
+  projectId: "captain-ahmed-5495b",
+  storageBucket: "captain-ahmed-5495b.firebasestorage.app",
+  messagingSenderId: "559337657463",
+  appId: "1:559337657463:web:8837d55c283d36c5cee272"
 };
 
 const app = initializeApp(firebaseConfig);
