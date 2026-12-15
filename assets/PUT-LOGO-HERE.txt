@@ -1,0 +1,2 @@
+ئەڤ فۆڵدەرە: لۆگۆ (logo.png) لێرە دانێ. چوارگۆشە و پاشخانا شەفاف باشترە.
+Put your logo here as logo.png (square, transparent background is best).

@@ -32,3 +32,4 @@ export function initLang() {
 }
 
 window.setLang = setLang; // used by the language buttons in the menu
+window.caT = t;           // lets plain scripts (exam.js) use translations

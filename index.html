@@ -3,44 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAPTAIN AHMED | Travel, Visa & C.G.T Institute</title>
+  <title>CAPTAIN AHMED | Travel, Visa &amp; C.G.T Institute</title>
+  <meta name="description" content="CAPTAIN AHMED - Travel, Visa &amp; C.G.T Language Institute in Duhok, Iraq. Travel, visas, Ausbildung in Germany and German, English and computer courses.">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <!-- Link preview (WhatsApp / Facebook). For the preview image use a full address, e.g. https://YOUR-SITE/assets/icon-512.png -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CAPTAIN AHMED | Travel, Visa &amp; C.G.T Institute">
+  <meta property="og:description" content="Travel, visas, Ausbildung in Germany and language courses in Duhok.">
+  <meta property="og:image" content="assets/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"CAPTAIN AHMED Travel, Visa & C.G.T Institute","telephone":"+9647505559095","address":{"@type":"PostalAddress","streetAddress":"Duhok Main Terminal, opposite Tanahi complex","addressLocality":"Duhok","addressCountry":"IQ"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="antialiased selection:bg-amber-500 selection:text-slate-950">
-
+<body class="bg-[#0b1120] text-slate-200 font-sans antialiased">
   <!-- TOP BAR: logo + menu icon button -->
   <header class="sticky top-0 z-50 glass border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-
       <!-- LOGO: put your logo file at assets/logo.png (square, transparent PNG is best). Until then the CA badge shows. -->
-      <div onclick="handleSecretLogoTap()" class="flex items-center gap-3 cursor-pointer select-none min-w-0">
-        <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl gold-bg flex items-center justify-center shadow-lg ring-1 ring-amber-300/40 overflow-hidden shrink-0">
+      <a href="#/" onclick="handleSecretLogoTap()" class="flex items-center gap-3 select-none min-w-0">
+        <span class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl gold-bg flex items-center justify-center shadow-lg ring-1 ring-amber-300/40 overflow-hidden shrink-0">
           <span class="logo-ca text-slate-950 font-extrabold text-xl">CA</span>
           <img src="assets/logo.png" alt="Captain Ahmed" class="absolute inset-0 w-full h-full object-contain p-1 bg-slate-900"
                onload="this.parentNode.querySelector('.logo-ca').style.display='none'" onerror="this.remove()">
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-xl font-extrabold tracking-wide text-white leading-tight">
-            CAPTAIN <span class="gold-text">AHMED</span>
-          </h1>
-          <p class="text-[10px] sm:text-xs text-slate-400 truncate">Travel, Visa & C.G.T Language Institute</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <span id="roleBadge" class="hidden text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold">ADMIN</span>
-        <button id="menuBtn" type="button" onclick="toggleMenu()" aria-label="مێنیو" aria-expanded="false" aria-controls="siteMenu"
-                class="w-11 h-11 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 hover:border-amber-500/50 flex items-center justify-center text-amber-400 transition">
-          <svg id="menuIconOpen" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <svg id="menuIconClose" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
+        </span>
+        <span class="min-w-0">
+          <span class="block text-base sm:text-xl font-extrabold tracking-wide text-white leading-tight">CAPTAIN <span class="gold-text">AHMED</span></span>
+          <span class="block text-[10px] sm:text-xs text-slate-400 truncate">Travel, Visa &amp; C.G.T Language Institute</span>
+        </span>
+      </a>
+      <button id="menuBtn" type="button" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="siteMenu"
+              class="w-11 h-11 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 hover:border-amber-500/50 flex items-center justify-center text-amber-400 transition">
+        <svg id="menuIconOpen" class="ic" aria-hidden="true"><use href="assets/icons.svg#i-menu"/></svg>
+        <svg id="menuIconClose" class="ic hidden" aria-hidden="true"><use href="assets/icons.svg#i-x"/></svg>
+      </button>
     </div>
-
-    <!-- MENU (all sections) -->
+    <!-- MENU (all pages) -->
     <div id="siteMenu" class="hidden absolute inset-x-0 top-full glass border-b border-slate-800 shadow-2xl max-h-[80vh] overflow-y-auto">
       <nav class="max-w-7xl mx-auto px-4 py-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         <div class="sm:col-span-2 lg:col-span-3 flex items-center justify-center gap-2 pb-1" role="group" aria-label="Language">
@@ -48,22 +53,26 @@
           <button type="button" data-lang="ar" onclick="setLang('ar')" class="lang-btn px-5 py-2 rounded-xl text-xs font-extrabold">العربية</button>
           <button type="button" data-lang="en" onclick="setLang('en')" class="lang-btn px-5 py-2 rounded-xl text-xs font-extrabold">English</button>
         </div>
-        <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});closeMenu();return false" class="menu-link" data-i18n="menu.1">🏠 پەڕەیا سەرەکی</a>
-        <a href="#travel-section" onclick="closeMenu()" class="menu-link" data-i18n="menu.2">✈️ خزمەتگوزاریێن گەشتێ</a>
-        <a href="#travel-section" onclick="closeMenu()" class="menu-link" data-i18n="menu.3">🛂 خزمەتگوزاریێن ڤیزایێ</a>
-        <a href="#germany-section" onclick="closeMenu()" class="menu-link" data-i18n="menu.4">🇩🇪 ڤیزایا ئەڵمانیا و ئاوسبیلدونگ</a>
-        <a href="#institute-section" onclick="closeMenu()" class="menu-link" data-i18n="menu.5">🎓 کۆرسێن پەیمانگەها C.G.T</a>
-        <a href="#booking-portal-section" onclick="switchBookingPortal('institute');closeMenu()" class="menu-link" data-i18n="menu.6">📝 تۆمارکرنا ناڤی</a>
-        <a href="#visa-tracker-section" onclick="closeMenu()" class="menu-link" data-i18n="menu.7">🔎 پشکنینا ڤیزایێ</a>
-        <a href="#exam-section" onclick="closeMenu()" class="menu-link" data-i18n="menu.8">🧠 ئەزموونا زمانی</a>
-        <a href="#feedback-section" onclick="closeMenu()" class="menu-link" data-i18n="menu.9">💬 پەیوەندی و نامە</a>
-        <a href="#about-section" onclick="closeMenu()" class="menu-link" data-i18n="menu.10">ℹ️ دەربارەی کۆمپانیایێ</a>
-        <a href="#booking-portal-section" onclick="switchBookingPortal('travel');closeMenu()" class="menu-link main sm:col-span-2 lg:col-span-3 justify-center" data-i18n="menu.11">📅 حجزکرن</a>
+        <a href="#/" data-nav="home" class="menu-link"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-home"/></svg><span data-i18n="menu.1">پەڕەیا سەرەکی</span></a>
+        <a href="#/travel" data-nav="travel" class="menu-link"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-plane"/></svg><span data-i18n="menu.2">خزمەتگوزاریێن گەشتێ</span></a>
+        <a href="#/visa" data-nav="visa" class="menu-link"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-visa"/></svg><span data-i18n="menu.3">خزمەتگوزاریێن ڤیزایێ</span></a>
+        <a href="#/germany" data-nav="germany" class="menu-link"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-briefcase"/></svg><span data-i18n="menu.4">🇩🇪 ڤیزایا ئەڵمانیا و ئاوسبیلدونگ</span></a>
+        <a href="#/institute" data-nav="institute" class="menu-link"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-cap"/></svg><span data-i18n="menu.5">کۆرسێن پەیمانگەها C.G.T</span></a>
+        <a href="#/register" data-nav="register" class="menu-link"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-userplus"/></svg><span data-i18n="menu.6">تۆمارکرنا ناڤی</span></a>
+        <a href="#/track" data-nav="track" class="menu-link"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg><span data-i18n="menu.7">پشکنینا ڤیزایێ</span></a>
+        <a href="#/exam" data-nav="exam" class="menu-link"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-help"/></svg><span data-i18n="menu.8">ئەزموونا زمانی</span></a>
+        <a href="#/contact" data-nav="contact" class="menu-link"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-message"/></svg><span data-i18n="menu.9">پەیوەندی و نامە</span></a>
+        <a href="#/about" data-nav="about" class="menu-link"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-info"/></svg><span data-i18n="menu.10">ℹ️ دەربارەی کۆمپانیایێ</span></a>
+        <a href="#/booking" data-nav="booking" data-portal-link="travel" class="menu-link main sm:col-span-2 lg:col-span-3 justify-center"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-calendar"/></svg><span data-i18n="menu.11">حجزکرن</span></a>
       </nav>
     </div>
   </header>
 
-  <!-- HERO BANNER -->
+  <main>
+
+  <!-- HOME PAGE -->
+  <section data-view="home" class="view">
+    <!-- HERO BANNER -->
   <section class="relative overflow-hidden border-b border-slate-800">
     <div class="grid grid-cols-4 h-60 sm:h-80 w-full opacity-70">
       <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=600&q=80" alt="Istanbul" class="w-full h-full object-cover border-l border-slate-900">
@@ -75,227 +84,207 @@
 
     <div class="relative max-w-4xl mx-auto px-4 -mt-20 sm:-mt-24 pb-12 text-center space-y-4">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-400 text-xs font-bold">
-        <span>⭐</span> <span data-i18n="hero.1">پلاتفۆرما فەرمی یا کاپتن ئەحمەد بۆ گەشتوگوزار، ڤیزا و زمانان ل دهۆکێ</span>
+        <svg class="ic ic-sm" aria-hidden="true"><use href="assets/icons.svg#i-star"/></svg> <span data-i18n="hero.1">پلاتفۆرما فەرمی یا کاپتن ئەحمەد بۆ گەشتوگوزار، ڤیزا و زمانان ل دهۆکێ</span>
       </div>
       <h2 class="text-2xl sm:text-5xl font-extrabold text-white leading-snug">
         <span data-i18n="hero.2">دەرگەهێ تە یێ فەرمی بۆ</span> <span class="gold-text" data-i18n="hero.3">گەشتێن جیهانی</span> <span data-i18n="hero.4">و</span> <span class="text-sky-400" data-i18n="hero.5">فێربوونا زمانان</span>
       </h2>
       <div class="flex flex-wrap justify-center gap-3 pt-2">
-        <a href="#booking-portal-section" onclick="switchBookingPortal('travel')" class="px-5 py-3 rounded-xl gold-bg text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg" data-i18n="hero.6">✈️ حجزکرنا گەشت و ئاوسبیلدونگ</a>
-        <a href="#booking-portal-section" onclick="switchBookingPortal('institute')" class="px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs sm:text-sm shadow-lg" data-i18n="hero.7">🎓 حجزکرنا کۆرسێن C.G.T</a>
-        <a href="#visa-tracker-section" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-400 font-extrabold text-xs sm:text-sm shadow-lg" data-i18n="hero.8">🛂 پشکنینا مەلەفێ ڤیزایێ</a>
+        <a href="#/booking" data-portal-link="travel" class="btn-gold px-6 py-3 rounded-xl gold-bg text-slate-950 font-extrabold text-sm shadow-lg inline-flex items-center gap-2"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-calendar"/></svg><span data-i18n="menu.11">حجزکرن</span></a>
+        <a href="#/track" class="px-6 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-amber-500/40 text-amber-400 font-extrabold text-sm shadow-lg inline-flex items-center gap-2"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg><span data-i18n="hero.8">پشکنینا مەلەفێ ڤیزایێ</span></a>
       </div>
     </div>
   </section>
-
-  <!-- ADVANCED LIVE FIREBASE ADMIN PANEL -->
-  <section id="adminPanel" class="hidden max-w-7xl mx-auto px-4 mt-8">
-    <div class="glass rounded-3xl p-5 sm:p-7 border-2 border-amber-500/50 space-y-6 shadow-2xl">
-      <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-700 pb-4">
-        <div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-amber-400">⚙️ پانێلێ ڕێڤەبەریێ یێ گشتی (Captain Ahmed & C.G.T Admin)</h3>
-          <p class="text-xs text-slate-400">ڕێڤەبرنا حجزان، کۆدێن ڤیزایێ، ئۆفەران، نامەیان، باندکرن، و QR Code ب ئێک کلیک</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="openQrModal()" class="px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold">📲 QR Code یێ HD</button>
-          <button onclick="logoutFirebaseUser()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">چوونا دەرڤە</button>
-        </div>
-      </div>
-
-      <!-- ADMIN NAVIGATION TABS -->
-      <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-3">
-        <button onclick="switchAdminTab('tab-travel-bookings')" id="btn-tab-travel-bookings" data-perm="bookings" class="admin-tab-btn px-4 py-2 rounded-xl gold-bg text-slate-950 font-extrabold text-xs">✈️ حجزێن تراڤل و ئاوسبیلدونگ (<span id="countTravelBookings">0</span>)</button>
-        <button onclick="switchAdminTab('tab-cgt-bookings')" id="btn-tab-cgt-bookings" data-perm="bookings" class="admin-tab-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">🎓 ناڤتۆمارکرنا C.G.T (<span id="countCgtBookings">0</span>)</button>
-        <button onclick="switchAdminTab('tab-visas')" id="btn-tab-visas" data-perm="visas" class="admin-tab-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">🛂 کۆدێن ڤیزایێ (تاک و ب کۆم)</button>
-        <button onclick="switchAdminTab('tab-messages')" id="btn-tab-messages" data-perm="messages" class="admin-tab-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">📩 نامە و تێبینی (<span id="countMessages">0</span>)</button>
-        <button onclick="switchAdminTab('tab-offers')" id="btn-tab-offers" data-perm="offers" class="admin-tab-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">➕ ئۆفەر و کۆرس</button>
-        <button onclick="switchAdminTab('tab-bans')" id="btn-tab-bans" data-perm="bans" class="admin-tab-btn px-4 py-2 rounded-xl bg-slate-800 text-rose-400 font-bold text-xs">🚫 لیستا باندکرییان</button>
-        <button onclick="switchAdminTab('tab-admins')" id="btn-tab-admins" data-perm="owner" class="admin-tab-btn hidden px-4 py-2 rounded-xl bg-slate-800 text-emerald-400 font-bold text-xs">👥 ئەدمین و دەسەڵات</button>
-        <button onclick="switchAdminTab('tab-audit')" id="btn-tab-audit" data-perm="owner" class="admin-tab-btn hidden px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">📜 مێژووی گوهۆڕینان</button>
-      </div>
-
-      <!-- TAB 1: TRAVEL & AUSBILDUNG BOOKINGS -->
-      <div id="tab-travel-bookings" class="admin-tab-content space-y-4">
-        <div class="flex items-center justify-between">
-          <h4 class="text-sm font-extrabold text-amber-400">✈️ داخوازیێن حجزێ (گەشت، ڤیزا، ئاوسبیلدونگ، لەم شەمل)</h4>
-          <span class="text-[11px] text-slate-400">کلیک ل سەر ژمارا مۆبایلێ بکە بۆ پەیوەندیا ڕاستەوخۆ</span>
-        </div>
-        <div id="travelBookingsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-
-      <!-- TAB 2: C.G.T INSTITUTE BOOKINGS -->
-      <div id="tab-cgt-bookings" class="admin-tab-content hidden space-y-4">
-        <div class="flex items-center justify-between">
-          <h4 class="text-sm font-extrabold text-sky-400">🎓 ناڤتۆمارکرنا قوتابیان ل پەیمانگەها C.G.T</h4>
-          <span class="text-[11px] text-slate-400">ئاست و دەمێ هەلبژارتی یێ قوتابی دیارە</span>
-        </div>
-        <div id="cgtBookingsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-
-      <!-- TAB 3: VISA STATUS MANAGER (INDIVIDUAL + BULK 30 USERS) -->
-      <div id="tab-visas" class="admin-tab-content hidden space-y-6">
-        <!-- Single Visa Add/Update -->
-        <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 space-y-4">
-          <h4 class="text-sm font-extrabold text-emerald-400">🛂 زێدەکرن یان گوهۆڕینا کۆدێ ڤیزایێ (تاکەکەسی)</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <input type="text" id="visaCodeInput" placeholder="کۆدێ مەلەفی (بەتاڵ بهێلە بۆ کۆدەکێ ڕاندۆم)" dir="ltr" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none uppercase">
-            <input type="text" id="visaNameInput" placeholder="ناڤێ کڕیاری..." class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-            <input type="text" id="visaCountryInput" placeholder="وەلات / جۆر (ئەلمانیا - ئاوسبیلدونگ)" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-            <select id="visaStatusInput" class="bg-slate-800 border border-amber-500/40 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-              <option value="submitted">🟡 مەلەف هاتە وەرگرتن (Submitted)</option>
-              <option value="embassy">🔵 ل بالیۆزخانێ یە (In Embassy)</option>
-              <option value="approved">🟢 ڤیزا دەرچوو / پەسەندبوو (Approved)</option>
-              <option value="rejected">🔴 ڕەتکرن (Rejected)</option>
-            </select>
-          </div>
-          <input type="text" id="visaNoteInput" placeholder="تێبینی بۆ کڕیاری (نموونە: ڕۆژا دووشەمبێ مەوعیدێ تەیە ل هەولێرێ)..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-          <button onclick="saveSingleVisa()" class="w-full py-3 rounded-xl gold-bg text-slate-950 font-extrabold text-xs">💾 خەزنکرن و ئاپدەیتکرنا کۆدێ ڤیزایێ</button>
-        </div>
-
-        <!-- Bulk 30-Person Status Update -->
-        <div class="bg-slate-900/90 p-5 rounded-2xl border border-amber-500/30 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-sm font-extrabold text-amber-400">⚡ گوهۆڕینا ب کۆم (بۆ ٣٠ نەفەران ب ئێک کلیک!)</h4>
-            <div class="flex gap-2">
-              <button onclick="toggleSelectAllVisas(true)" class="px-3 py-1 rounded-lg bg-slate-800 text-xs text-white">☑️ هەلبژاردنا هەمیان</button>
-              <button onclick="toggleSelectAllVisas(false)" class="px-3 py-1 rounded-lg bg-slate-800 text-xs text-slate-400">⬜ لادان</button>
-              <button onclick="syncVisaPublic()" class="px-3 py-1 rounded-lg bg-sky-600/30 text-sky-300 text-xs font-bold">🔄 هاوکاتکرنا مەلەفێن کەڤن</button>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <select id="bulkVisaStatus" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-              <option value="submitted">🟡 مەلەف هاتە وەرگرتن</option>
-              <option value="embassy">🔵 ل بالیۆزخانێ یە (In Embassy)</option>
-              <option value="approved">🟢 ڤیزا دەرچوو (Approved)</option>
-              <option value="rejected">🔴 ڕەتکرن</option>
-            </select>
-            <input type="text" id="bulkVisaNote" placeholder="تێبینییا هەڤپشک بۆ هەمی هەلبژارتیان..." class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-            <button onclick="applyBulkVisaUpdate()" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs">🚀 گوهۆڕینا هەلبژارتیان</button>
-          </div>
-          <div id="adminVisaList" class="space-y-2 max-h-96 overflow-y-auto"></div>
+    <div class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3"><h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="n.tiles.title">چ خزمەتگوزاریێ دڤێت؟</h3></div>
+        <div class="relative">
+          <button type="button" data-hs="-1" class="hs-btn hs-prev" aria-label="Previous"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></button>
+          <div class="hscroll" data-hscroll>
+          <a href="#/travel" class="hitem glass rounded-2xl border border-slate-800 card-hover overflow-hidden flex flex-col">
+            <span class="relative block h-36 sm:h-40">
+              <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/10 to-transparent"></span>
+              <span class="tile-ic absolute bottom-3 start-3"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-plane"/></svg></span>
+            </span>
+            <span class="p-4 space-y-1.5 block">
+              <span class="block font-extrabold text-white text-sm sm:text-base" data-i18n="n.tile.travel.t">گەشت و ڤیزا</span>
+              <span class="block text-xs text-slate-400 leading-relaxed" data-i18n="n.tile.travel.d">گروپێن گەشتێ، بلیتا فڕۆکە و ڤیزا</span>
+            </span>
+          </a>
+          <a href="#/germany" class="hitem glass rounded-2xl border border-slate-800 card-hover overflow-hidden flex flex-col">
+            <span class="relative block h-36 sm:h-40">
+              <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/10 to-transparent"></span>
+              <span class="tile-ic absolute bottom-3 start-3"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-briefcase"/></svg></span>
+            </span>
+            <span class="p-4 space-y-1.5 block">
+              <span class="block font-extrabold text-white text-sm sm:text-base" data-i18n="n.tile.germany.t">ئەڵمانیا و ئاوسبیلدونگ</span>
+              <span class="block text-xs text-slate-400 leading-relaxed" data-i18n="n.tile.germany.d">ئاقامە، کار، خواندن و لەم شەمل</span>
+            </span>
+          </a>
+          <a href="#/institute" class="hitem glass rounded-2xl border border-slate-800 card-hover overflow-hidden flex flex-col">
+            <span class="relative block h-36 sm:h-40">
+              <img src="https://images.unsplash.com/photo-1527866959252-deab85ef7d1b?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/10 to-transparent"></span>
+              <span class="tile-ic absolute bottom-3 start-3"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-cap"/></svg></span>
+            </span>
+            <span class="p-4 space-y-1.5 block">
+              <span class="block font-extrabold text-white text-sm sm:text-base" data-i18n="n.tile.institute.t">کۆرسێن C.G.T</span>
+              <span class="block text-xs text-slate-400 leading-relaxed" data-i18n="n.tile.institute.d">ئەڵمانی، ئینگلیزی و کۆمپیوتەر</span>
+            </span>
+          </a>
+          <a href="#/track" class="hitem glass rounded-2xl border border-slate-800 card-hover overflow-hidden flex flex-col">
+            <span class="relative block h-36 sm:h-40">
+              <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=600&q=80" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/10 to-transparent"></span>
+              <span class="tile-ic absolute bottom-3 start-3"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg></span>
+            </span>
+            <span class="p-4 space-y-1.5 block">
+              <span class="block font-extrabold text-white text-sm sm:text-base" data-i18n="n.tile.track.t">پشکنینا ڤیزایێ</span>
+              <span class="block text-xs text-slate-400 leading-relaxed" data-i18n="n.tile.track.d">ب کۆدێ تایبەت ڕەوشا مەلەفێ خۆ ببینە</span>
+            </span>
+          </a></div>
+          <button type="button" data-hs="1" class="hs-btn hs-next" aria-label="Next"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></button>
         </div>
       </div>
-
-      <!-- TAB 4: MESSAGES & FEEDBACK -->
-      <div id="tab-messages" class="admin-tab-content hidden space-y-4">
-        <h4 class="text-sm font-extrabold text-amber-400">📩 نامە، پرسیار و تێبینیێن کڕیاران</h4>
-        <div id="adminMessagesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-
-      <!-- TAB 5: ADD / EDIT OFFERS & COURSES -->
-      <div id="tab-offers" class="admin-tab-content hidden">
-        <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 space-y-4">
-          <div class="flex items-center justify-between">
-            <h4 id="formModeTitle" class="font-bold text-white text-sm">➕ زێدەکرنا گەشت یان کۆرسەکێ نوو د داتابەیسی دا</h4>
-            <button id="cancelEditBtn" onclick="resetAdminForm()" class="hidden px-3 py-1 rounded-lg bg-slate-700 text-xs text-white font-bold">✕ پاشگەزبوون ژ دەستکاریێ</button>
-          </div>
-          <input type="hidden" id="editingDocId" value="">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <select id="newCat" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-              <option value="travel">✈️ گەشتوگوزار (Travel)</option>
-              <option value="institute">🎓 کۆرسێ زمانی (C.G.T)</option>
-            </select>
-            <input type="text" id="newTitle" placeholder="ناڤێ گەشتێ یان کۆرسی..." class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input type="text" id="newPrice" placeholder="نرخێ ئاسایی ($500)..." class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-            <input type="text" id="newDiscount" placeholder="نرخێ داشکاندنێ (ئارەزوومەندانە)..." class="bg-slate-800 border border-amber-500/40 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-            <input type="text" id="newDuration" placeholder="ماوە (٧ شەڤ و ٨ ڕۆژ)..." class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-          </div>
-          <input type="text" id="newImgUrl" placeholder="لینکێ وێنەی (URL) یان وێنە ژ مۆبایلێ هەلبژێرە:" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
-          <input type="file" id="newImgFile" accept="image/*" class="text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950">
-          <textarea id="newDesc" rows="2" placeholder="وردەکاری و تێبینی..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none"></textarea>
-          <details class="bg-slate-800/60 rounded-xl border border-slate-700 p-3">
-            <summary class="text-xs font-bold text-sky-400 cursor-pointer">🌐 وەرگێڕان بۆ عەرەبی و ئینگلیزی (ئارەزوومەندانە)</summary>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
-              <input type="text" id="newTitleAr" placeholder="ناڤ بۆ عەرەبی..." class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-              <input type="text" id="newTitleEn" placeholder="Title in English..." dir="ltr" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-              <input type="text" id="newDurAr" placeholder="ماوە بۆ عەرەبی..." class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-              <input type="text" id="newDurEn" placeholder="Duration in English..." dir="ltr" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-              <textarea id="newDescAr" rows="2" placeholder="وردەکاری بۆ عەرەبی..." class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none"></textarea>
-              <textarea id="newDescEn" rows="2" placeholder="Details in English..." dir="ltr" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none"></textarea>
-            </div>
-          </details>
-          <button onclick="saveItemToFirestore()" id="publishBtn" class="w-full py-3 rounded-xl gold-bg text-slate-950 font-extrabold text-sm shadow-lg">💾 بەلاڤکرن د داتابەیسێ زیندی دا</button>
+      <div id="featuredBox" class="space-y-5 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3"><h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="n.featured.title">ئۆفەرێن هەلبژارتی</h3><a href="#/travel" class="text-xs text-amber-400 font-bold" data-i18n="n.featured.more">هەمیان ببینە</a></div>
+        <div class="flex flex-wrap gap-2" role="group"><button type="button" data-chip="all" class="chip-btn active" data-i18n="n.type.all">هەمی</button><button type="button" data-chip="travel" class="chip-btn" data-i18n="n.type.travel">گەشت و ڤیزا</button><button type="button" data-chip="institute" class="chip-btn" data-i18n="n.type.courses">کۆرس</button></div>
+        <div class="relative">
+          <button type="button" data-hs="-1" class="hs-btn hs-prev" aria-label="Previous"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></button>
+          <div id="featuredGrid" class="hscroll" data-hscroll></div>
+          <button type="button" data-hs="1" class="hs-btn hs-next" aria-label="Next"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></button>
         </div>
       </div>
-
-      <!-- TAB 6: BANNED USERS LIST -->
-      <div id="tab-bans" class="admin-tab-content hidden space-y-4">
-        <h4 class="text-sm font-extrabold text-rose-400">🚫 ژمارە و ئامیرێن باندکری (نەشێن حجز یان نامەیان فرێکەن)</h4>
-        <div id="adminBansList" class="space-y-2"></div>
-      </div>
-
-      <!-- TAB 7: ADMINS & PERMISSIONS (owner only) -->
-      <div id="tab-admins" class="admin-tab-content hidden space-y-5">
-        <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 space-y-4">
-          <h4 class="text-sm font-extrabold text-emerald-400">👥 زێدەکرنا ئەدمینەکێ نوو</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input type="email" id="newAdminEmail" placeholder="Email" dir="ltr" autocomplete="off" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-            <input type="password" id="newAdminPass" placeholder="پاسوۆرد (٨ پیت یان زێدەتر)" dir="ltr" autocomplete="new-password" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-          </div>
-          <p class="text-[11px] text-slate-400">دەسەڵاتێن ڤی ئەدمینی هەلبژێرە:</p>
-          <div id="newAdminPerms" class="flex flex-wrap gap-3 text-xs text-slate-300"></div>
-          <button onclick="createAdminAccount()" class="w-full py-3 rounded-xl gold-bg text-slate-950 font-extrabold text-xs">➕ دروستکرنا ئەدمین</button>
+      <div id="discountBox" class="space-y-5 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3"><h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="n.disc.title">ئۆفەرێن ب داشکاندن</h3></div>
+        <div class="relative">
+          <button type="button" data-hs="-1" class="hs-btn hs-prev" aria-label="Previous"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></button>
+          <div id="discountGrid" class="hscroll" data-hscroll></div>
+          <button type="button" data-hs="1" class="hs-btn hs-next" aria-label="Next"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></button>
         </div>
-        <div id="adminStaffList" class="space-y-3"></div>
       </div>
-
-      <!-- TAB 8: CHANGE HISTORY (owner only) -->
-      <div id="tab-audit" class="admin-tab-content hidden space-y-4">
-        <h4 class="text-sm font-extrabold text-amber-400">📜 مێژووی گوهۆڕینان (کێ چ کر و کەنگی)</h4>
-        <div id="adminAuditList" class="space-y-2 max-h-[520px] overflow-y-auto"></div>
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3"><h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="n.how.title">چاوا کار دکەت؟</h3></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <div class="glass rounded-2xl border border-slate-800 p-5 flex gap-4 items-start">
+          <span class="step-n">1</span>
+          <div class="space-y-1"><h4 class="font-extrabold text-white text-sm" data-i18n="n.how.1.t">بەشەکێ هەلبژێرە</h4>
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="n.how.1.d">گەشت، ڤیزا یان کۆرسەکێ ژ مێنیوێ هەلبژێرە.</p></div>
+        </div>
+        <div class="glass rounded-2xl border border-slate-800 p-5 flex gap-4 items-start">
+          <span class="step-n">2</span>
+          <div class="space-y-1"><h4 class="font-extrabold text-white text-sm" data-i18n="n.how.2.t">زانیاریێن خۆ بنێرە</h4>
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="n.how.2.d">ناڤ و ژمارا مۆبایلێ بنڤیسە و دوگمەیا حجزکرنێ بکە.</p></div>
+        </div>
+        <div class="glass rounded-2xl border border-slate-800 p-5 flex gap-4 items-start">
+          <span class="step-n">3</span>
+          <div class="space-y-1"><h4 class="font-extrabold text-white text-sm" data-i18n="n.how.3.t">ب WhatsApp پەیوەندی دکەین</h4>
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="n.how.3.d">داخوازیا تە ڕاستەوخۆ دگەهیتە تیمێ مە و ئەم وەلامێ دەین.</p></div>
+        </div>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- NEW: LIVE VISA STATUS CHECKER SECTION -->
-  <section id="visa-tracker-section" class="max-w-4xl mx-auto px-4 pt-10">
-    <div class="glass rounded-3xl p-6 sm:p-8 border border-amber-500/35 shadow-2xl space-y-5">
-      <div class="text-center space-y-1.5">
-        <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-extrabold" data-i18n="track.1">🛂 پشکنینا مەلەفێ ڤیزایێ ژ مالێ</span>
-        <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="track.2">چاڤدێرییا ڕەوشا ڤیزایا خۆ بکە</h3>
-        <p class="text-xs text-slate-400"><span data-i18n="track.3">کۆدێ مەلەفێ خۆ یێ تایبەت بنڤیسە (بۆ نموونە:</span> <span class="text-amber-400 font-bold" dir="ltr">CA-101</span><span data-i18n="track.4">) دا بزانی مەلەفێ تە گەهشتییە کیرێ</span></p>
+      <div class="space-y-6 hidden" data-testimonials-box>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3"><h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="n.test.title">ڕایا کڕیارێن مە</h3></div>
+        <div data-testimonials class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6"></div>
       </div>
-      <div class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
-        <input type="text" id="trackCodeInput" placeholder="کۆدێ مەلەفی بنڤیسە (CA-101)..." dir="ltr" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3.5 text-sm text-white outline-none uppercase text-center font-bold tracking-wider" data-i18n-ph="track.5">
-        <button onclick="checkVisaStatus()" class="px-6 py-3.5 rounded-xl gold-bg text-slate-950 font-extrabold text-sm shadow-lg" data-i18n="track.6">🔍 پشکنین</button>
+      <div class="space-y-6 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3"><h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="n.faq.title">پرسیارێن زێدە جاران</h3></div>
+        <div class="space-y-3">
+        <details class="faq glass rounded-2xl border border-slate-800">
+          <summary><span data-i18n="n.faq.1.q">چاوا حجز یان ناڤێ خۆ تۆمار بکەم؟</span><svg class="ic faq-ic" aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></summary>
+          <p class="text-xs text-slate-300 leading-relaxed" data-i18n="n.faq.1.a">ژ مێنیوێ «حجزکرن» یان «تۆمارکرنا ناڤی» هەلبژێرە، زانیاریێن خۆ بنڤیسە و بنێرە. WhatsApp ڕاستەوخۆ ڤەدبیت و داخوازییا تە ل داتابەیسێ ژی دهێتە خەزنکرن.</p>
+        </details>
+        <details class="faq glass rounded-2xl border border-slate-800">
+          <summary><span data-i18n="n.faq.2.q">چاوا ڕەوشا ڤیزایا خۆ ببینم؟</span><svg class="ic faq-ic" aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></summary>
+          <p class="text-xs text-slate-300 leading-relaxed" data-i18n="n.faq.2.a">ل پەڕا «پشکنینا ڤیزایێ» کۆدێ تایبەت یێ مەلەفێ خۆ بنڤیسە. ئەو کۆد دگەل تە یێ دهێتە دان دەمێ مەلەفێ تە تۆمار دبیت.</p>
+        </details>
+        <details class="faq glass rounded-2xl border border-slate-800">
+          <summary><span data-i18n="n.faq.3.q">ئاوسبیلدونگ چیە؟</span><svg class="ic faq-ic" aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></summary>
+          <p class="text-xs text-slate-300 leading-relaxed" data-i18n="n.faq.3.a">ئاوسبیلدونگ (Ausbildung) خواندنا پیشەیی یا ل ئەڵمانیا یە، کو خواندن و کارێ پراکتیکی پێکڤە دگریت.</p>
+        </details>
+        <details class="faq glass rounded-2xl border border-slate-800">
+          <summary><span data-i18n="n.faq.4.q">ل پەیمانگەها C.G.T چ کۆرس هەنە؟</span><svg class="ic faq-ic" aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></summary>
+          <p class="text-xs text-slate-300 leading-relaxed" data-i18n="n.faq.4.a">کۆرسێن زمانێ ئەڵمانی (A1 - B2)، ئینگلیزی، کۆمپیوتەر و IT هەنە. ب ئەزموونا زمانی دشێی ئاستێ خۆ بزانی.</p>
+        </details>
+        <details class="faq glass rounded-2xl border border-slate-800">
+          <summary><span data-i18n="n.faq.5.q">ئەرێ دشێم ب ئۆنلاین بخوینم؟</span><svg class="ic faq-ic" aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></summary>
+          <p class="text-xs text-slate-300 leading-relaxed" data-i18n="n.faq.5.a">بەلێ، دەمێ ناڤێ خۆ تۆمار دکەی دشێی شێوازێ خواندنێ هەلبژێری: ل ناڤ پەیمانگەهێ (ل دهۆکێ) یان ئۆنلاین.</p>
+        </details>
+        <details class="faq glass rounded-2xl border border-slate-800">
+          <summary><span data-i18n="n.faq.6.q">ڤیزا چەند دەمێ دگریت؟</span><svg class="ic faq-ic" aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></summary>
+          <p class="text-xs text-slate-300 leading-relaxed" data-i18n="n.faq.6.a">دەم ل گۆرەی وەلات و جۆرێ ڤیزایێ دگۆڕیت. تیمێ مە پشتی پشکنینا مەلەفی دێ دەمەکێ ڕاست ب تە ڕا بێژیت.</p>
+        </details>
+        </div>
       </div>
-      <div id="visaTrackResult" class="hidden max-w-xl mx-auto p-5 rounded-2xl bg-slate-900/95 border border-slate-700 space-y-2 text-center"></div>
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3"><h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="n.c.title">پەیوەندی و ناونیشان</h3></div>
+        <div data-contact></div>
+      </div>
     </div>
   </section>
 
   <!-- SECTION 1: TRAVEL PACKAGES -->
-  <section id="travel-section" class="max-w-7xl mx-auto px-4 py-12 space-y-8">
+  <section data-view="travel" class="view hidden max-w-7xl mx-auto px-4 py-12 space-y-8">
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-      <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="travel.1">✈️ گروپێن گەشتیاری یێن بەردەست</h3>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="travel.1">گروپێن گەشتیاری یێن بەردەست</h3>
       <span class="text-xs text-amber-400 font-bold">CAPTAIN AHMED TRAVEL</span>
     </div>
     <div id="travelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <p class="text-xs text-slate-400 col-span-full text-center py-6" data-i18n="travel.2">⏳ گەشت یێن دهێنە بارکرن...</p>
+      <p class="text-xs text-slate-400 col-span-full text-center py-6" data-i18n="travel.2">گەشت یێن دهێنە بارکرن...</p>
+    </div>
+  </section>
+
+  <!-- VISA SERVICES PAGE -->
+  <section data-view="visa" class="view hidden max-w-7xl mx-auto px-4 py-10 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+      <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="menu.3">خزمەتگوزاریێن ڤیزایێ</h3>
+      <span class="text-xs text-purple-400 font-bold" data-i18n="germany.16">ڤیزایێن شنگن و گەشتیاری</span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="glass rounded-2xl overflow-hidden border border-slate-800 card-hover flex flex-col justify-between">
+          <div>
+            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" alt="Schengen Visa" class="w-full h-40 object-cover">
+            <div class="p-4 space-y-2">
+              <span class="text-xs text-purple-400 font-bold" data-i18n="germany.15">ڤیزا و بلیتا فڕۆکە</span>
+              <h4 class="font-extrabold text-white text-base" data-i18n="germany.16">ڤیزایێن شنگن و گەشتیاری</h4>
+              <p class="text-xs text-slate-400 leading-relaxed" data-i18n="germany.17">پێشکێشکرنا داخوازیێن ڤیزایێ بۆ ئەورۆپا، تورکیا، ئیمارات، دگەل بلیتا فڕۆکە بۆ هەمی جیهانێ.</p>
+            </div>
+          </div>
+          <div class="p-4 pt-0">
+            <button onclick="openBookingWithService('travel', 'visa_tour')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-extrabold text-xs" data-i18n="germany.18">حجزکرنا ڤیزا و گەشتێ</button>
+          </div>
+        </div>
+        <a href="#/track" class="glass rounded-2xl border border-amber-500/35 card-hover p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-3"><span class="tile-ic"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg></span>
+            <h4 class="font-extrabold text-white text-base" data-i18n="n.tile.track.t">پشکنینا ڤیزایێ</h4>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="n.tile.track.d">ب کۆدێ تایبەت ڕەوشا مەلەفێ خۆ ببینە</p></div>
+          <span class="w-full py-2.5 rounded-xl gold-bg text-slate-950 font-extrabold text-xs text-center" data-i18n="n.open">ببینە</span>
+        </a>
     </div>
   </section>
 
   <!-- SECTION 2: GERMANY WORK PERMIT, AUSBILDUNG, FAMILY REUNION & VISAS -->
-  <section id="germany-section" class="bg-slate-900/60 border-y border-slate-800 py-12 px-4">
+  <section data-view="germany" class="view hidden bg-slate-900/60 border-y border-slate-800 py-12 px-4">
     <div class="max-w-7xl mx-auto space-y-8">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-        <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="germany.1">🇩🇪 ئاقاما کاری، ئاوسبیلدونگ، کۆمکرنا خێزانێ (لەم شەمل) و ڤیزا</h3>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="germany.1">ئاقاما کاری، ئاوسبیلدونگ و کۆمکرنا خێزانێ (لەم شەمل)</h3>
         <span class="text-xs text-emerald-400 font-bold" data-i18n="germany.2">خزمەتگوزاریێن فەرمی یێن ئەڵمانیا و ئەورۆپا</span>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="glass rounded-2xl overflow-hidden border border-slate-800 card-hover flex flex-col justify-between">
           <div>
             <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=800&q=80" alt="Germany Work" class="w-full h-40 object-cover">
             <div class="p-4 space-y-2">
-              <span class="text-xs text-emerald-400 font-bold" data-i18n="germany.3">💼 ئاقاما کاری (بێی شەهادە)</span>
+              <span class="text-xs text-emerald-400 font-bold" data-i18n="germany.3">ئاقاما کاری (بێی شەهادە)</span>
               <h4 class="font-extrabold text-white text-base" data-i18n="germany.4">ئاقاما کارێ ئەڵمانیا (فەرمی)</h4>
               <p class="text-xs text-slate-400 leading-relaxed" data-i18n="germany.5">پەیداکرنا گرێبەستا کاری یا یاسایی و فەرمی ل ئەڵمانیا بێی پێدڤیبوون ب شەهادا زانکۆیێ.</p>
             </div>
           </div>
           <div class="p-4 pt-0">
-            <button onclick="openBookingWithService('travel', 'work_permit')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs" data-i18n="germany.6">📅 پێشکێشکرن و حجز</button>
+            <button onclick="openBookingWithService('travel', 'work_permit')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs" data-i18n="germany.6">پێشکێشکرن و حجز</button>
           </div>
         </div>
 
@@ -303,13 +292,13 @@
           <div>
             <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80" alt="Ausbildung" class="w-full h-40 object-cover">
             <div class="p-4 space-y-2">
-              <span class="text-xs text-amber-400 font-bold" data-i18n="germany.7">🎓 خاندن و کار ل ئەڵمانیا</span>
+              <span class="text-xs text-amber-400 font-bold" data-i18n="germany.7">خاندن و کار ل ئەڵمانیا</span>
               <h4 class="font-extrabold text-white text-base" data-i18n="germany.8">ئاوسبیلدونگ (Ausbildung)</h4>
               <p class="text-xs text-slate-400 leading-relaxed" data-i18n="germany.9">دابینکرنا گرێبەستا خاندن و کارێ پیشەیی ل ئەڵمانیا د هەمی بواران دا دگەل مووچەیێ هەیڤانە.</p>
             </div>
           </div>
           <div class="p-4 pt-0">
-            <button onclick="openBookingWithService('travel', 'ausbildung')" class="w-full py-2.5 rounded-xl gold-bg text-slate-950 font-extrabold text-xs" data-i18n="germany.10">📅 پێشکێشکرنا ئاوسبیلدونگێ</button>
+            <button onclick="openBookingWithService('travel', 'ausbildung')" class="w-full py-2.5 rounded-xl gold-bg text-slate-950 font-extrabold text-xs" data-i18n="germany.10">پێشکێشکرنا ئاوسبیلدونگێ</button>
           </div>
         </div>
 
@@ -317,27 +306,13 @@
           <div>
             <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80" alt="Family Reunion" class="w-full h-40 object-cover">
             <div class="p-4 space-y-2">
-              <span class="text-xs text-sky-400 font-bold" data-i18n="germany.11">👨‍👩‍👧‍👦 کۆمکرنا خێزانێ</span>
+              <span class="text-xs text-sky-400 font-bold" data-i18n="germany.11">کۆمکرنا خێزانێ</span>
               <h4 class="font-extrabold text-white text-base" data-i18n="germany.12">لەم شەمل (کۆمکرنا خێزانێ)</h4>
               <p class="text-xs text-slate-400 leading-relaxed" data-i18n="germany.13">ڕێکخستنا فایل و مەوعیدێن بالیۆزخانێ بۆ کۆمکرنا خێزانێ (Familienzusammenführung) ب خێراترین دەم.</p>
             </div>
           </div>
           <div class="p-4 pt-0">
-            <button onclick="openBookingWithService('travel', 'family_reunion')" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs" data-i18n="germany.14">📅 پێشکێشکرنا لەم شەمل</button>
-          </div>
-        </div>
-
-        <div class="glass rounded-2xl overflow-hidden border border-slate-800 card-hover flex flex-col justify-between">
-          <div>
-            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" alt="Schengen Visa" class="w-full h-40 object-cover">
-            <div class="p-4 space-y-2">
-              <span class="text-xs text-purple-400 font-bold" data-i18n="germany.15">🛂 ڤیزا و بلیتا فڕۆکە</span>
-              <h4 class="font-extrabold text-white text-base" data-i18n="germany.16">ڤیزایێن شنگن و گەشتیاری</h4>
-              <p class="text-xs text-slate-400 leading-relaxed" data-i18n="germany.17">پێشکێشکرنا داخوازیێن ڤیزایێ بۆ ئەورۆپا، تورکیا، ئیمارات، دگەل بلیتا فڕۆکە بۆ هەمی جیهانێ.</p>
-            </div>
-          </div>
-          <div class="p-4 pt-0">
-            <button onclick="openBookingWithService('travel', 'visa_tour')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-extrabold text-xs" data-i18n="germany.18">📅 حجزکرنا ڤیزا و گەشتێ</button>
+            <button onclick="openBookingWithService('travel', 'family_reunion')" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs" data-i18n="germany.14">پێشکێشکرنا لەم شەمل</button>
           </div>
         </div>
       </div>
@@ -345,32 +320,33 @@
   </section>
 
   <!-- SECTION 3: C.G.T LANGUAGE INSTITUTE COURSES -->
-  <section id="institute-section" class="max-w-7xl mx-auto px-4 py-12 space-y-8">
+  <section data-view="institute" class="view hidden max-w-7xl mx-auto px-4 py-12 space-y-8">
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-      <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="inst.1">🎓 خول و کۆرسێن پەیمانگەها C.G.T Institute</h3>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="inst.1">خول و کۆرسێن پەیمانگەها C.G.T Institute</h3>
       <span class="text-xs text-sky-400 font-bold" data-i18n="inst.2">فێربوونا زمانان ب شێوەیەکێ ئەکادیمی</span>
     </div>
     <div id="instituteGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <p class="text-xs text-slate-400 col-span-full text-center py-6" data-i18n="inst.3">⏳ کۆرس یێن دهێنە بارکرن...</p>
+      <p class="text-xs text-slate-400 col-span-full text-center py-6" data-i18n="inst.3">کۆرس یێن دهێنە بارکرن...</p>
+    </div>
+  
+    <div class="flex flex-wrap gap-3 pt-2">
+      <a href="#/register" class="px-5 py-3 rounded-xl gold-bg text-slate-950 font-extrabold text-xs inline-flex items-center gap-2"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-userplus"/></svg><span data-i18n="menu.6">تۆمارکرنا ناڤی</span></a>
+      <a href="#/exam" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-extrabold text-xs inline-flex items-center gap-2"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-help"/></svg><span data-i18n="menu.8">ئەزموونا زمانی</span></a>
     </div>
   </section>
 
   <!-- NEW: TWO SEPARATE SMART BOOKING PORTALS (TRAVEL/AUSBILDUNG vs C.G.T INSTITUTE) -->
-  <section id="booking-portal-section" class="max-w-4xl mx-auto px-4 py-10">
+  <section data-view="booking" class="view hidden max-w-4xl mx-auto px-4 py-10">
     <div class="glass rounded-3xl p-6 sm:p-8 border border-amber-500/30 shadow-2xl space-y-6">
       <div class="text-center space-y-2">
-        <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="book.1">📅 سیستەمێ حجزکرن و ناڤتۆمارکرنا ڕاستەوخۆ</h3>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="book.1">سیستەمێ حجزکرن و ناڤتۆمارکرنا ڕاستەوخۆ</h3>
         <p class="text-xs text-slate-400" data-i18n="book.2">بەشێ مەبەست هەلبژێرە؛ داخوازییا تە ڕاستەوخۆ دگەهیتە دەف ستافێ مە و دێ تەلەفۆنێ بۆ تە کەین</p>
       </div>
 
       <!-- TWO SEPARATE PORTAL BUTTONS -->
       <div class="grid grid-cols-2 gap-3 bg-slate-900 p-2 rounded-2xl border border-slate-800">
-        <button onclick="switchBookingPortal('travel')" id="portalBtnTravel" class="py-3 rounded-xl gold-bg text-slate-950 font-extrabold text-xs sm:text-sm transition" data-i18n="book.3">
-          ✈️ حجزێن تراڤل، ڤیزا و ئاوسبیلدونگ
-        </button>
-        <button onclick="switchBookingPortal('institute')" id="portalBtnInstitute" class="py-3 rounded-xl text-slate-300 hover:text-white font-extrabold text-xs sm:text-sm transition" data-i18n="book.4">
-          🎓 ناڤتۆمارکرنا پەیمانگەها C.G.T
-        </button>
+        <button onclick="switchBookingPortal('travel')" id="portalBtnTravel" class="py-3 rounded-xl gold-bg text-slate-950 font-extrabold text-xs sm:text-sm transition" data-i18n="book.3">حجزێن تراڤل، ڤیزا و ئاوسبیلدونگ</button>
+        <button onclick="switchBookingPortal('institute')" id="portalBtnInstitute" class="py-3 rounded-xl text-slate-300 hover:text-white font-extrabold text-xs sm:text-sm transition" data-i18n="book.4">ناڤتۆمارکرنا پەیمانگەها C.G.T</button>
       </div>
 
       <!-- SPAM LOCKOUT WARNING BANNER -->
@@ -393,9 +369,9 @@
           <label class="block text-xs font-bold text-emerald-400 mb-1" data-i18n="book.8">جۆرێ خزمەتگوزاریێ هەلبژێرە:</label>
           <select id="trvServiceType" onchange="updateTravelDynamicFields()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white outline-none">
             <option value="ausbildung" data-i18n="book.9">🇩🇪 ئاوسبیلدونگ (Ausbildung - خاندن و کار ل ئەلمانیا)</option>
-            <option value="work_permit" data-i18n="book.10">💼 ئاقاما کارێ ئەلمانیا (بێی شەهادە)</option>
-            <option value="family_reunion" data-i18n="book.11">👨‍👩‍👧‍👦 کۆمکرنا خێزانێ (لەم شەمل)</option>
-            <option value="visa_tour" data-i18n="book.12">✈️ گەشت، ڤیزا یان بلیتا فڕۆکە</option>
+            <option value="work_permit" data-i18n="book.10">ئاقاما کارێ ئەلمانیا (بێی شەهادە)</option>
+            <option value="family_reunion" data-i18n="book.11">کۆمکرنا خێزانێ (لەم شەمل)</option>
+            <option value="visa_tour" data-i18n="book.12">گەشت، ڤیزا یان بلیتا فڕۆکە</option>
           </select>
         </div>
 
@@ -444,9 +420,7 @@
           </div>
         </div>
 
-        <button onclick="submitBooking('travel')" id="btnSubmitTravel" class="w-full py-3.5 rounded-xl gold-bg text-slate-950 font-extrabold text-sm shadow-lg" data-i18n="book.28">
-          ✅ تۆمارکرنا حجزێ (تراڤل و ئاوسبیلدونگ)
-        </button>
+        <button onclick="submitBooking('travel')" id="btnSubmitTravel" class="w-full py-3.5 rounded-xl gold-bg text-slate-950 font-extrabold text-sm shadow-lg" data-i18n="book.28">تۆمارکرنا حجزێ (تراڤل و ئاوسبیلدونگ)</button>
       </div>
 
       <!-- PORTAL B: C.G.T INSTITUTE BOOKING FORM -->
@@ -467,33 +441,47 @@
             <select id="cgtCourse" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
               <option value="زمانێ ئەلمانی (A1 - B2)" data-i18n="book.33">🇩🇪 زمانێ ئەلمانی (A1 - B2)</option>
               <option value="زمانێ ئینگلیزی (Speaking & IELTS)" data-i18n="book.34">🇬🇧 زمانێ ئینگلیزی</option>
-              <option value="کۆرسێن کۆمپیوتەر و تەکنەلۆژیا" data-i18n="book.35">💻 کۆمپیوتەر و IT</option>
+              <option value="کۆرسێن کۆمپیوتەر و تەکنەلۆژیا" data-i18n="book.35">کۆمپیوتەر و IT</option>
             </select>
           </div>
           <div>
             <label class="block text-xs text-slate-300 mb-1" data-i18n="book.36">شێوازێ خواندنێ:</label>
             <select id="cgtMode" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-              <option value="ناڤ پەیمانگەهێ (ل دهۆکێ)" data-i18n="book.37">🏫 ناڤ پەیمانگەهێ (ل دهۆکێ)</option>
-              <option value="ئۆنلاین (Online)" data-i18n="book.38">🌐 ئۆنلاین (Online)</option>
+              <option value="ناڤ پەیمانگەهێ (ل دهۆکێ)" data-i18n="book.37">ناڤ پەیمانگەهێ (ل دهۆکێ)</option>
+              <option value="ئۆنلاین (Online)" data-i18n="book.38">ئۆنلاین (Online)</option>
             </select>
           </div>
           <div>
             <label class="block text-xs text-slate-300 mb-1" data-i18n="book.39">دەمێ گونجایی:</label>
             <select id="cgtTime" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
-              <option value="سپێدێ" data-i18n="book.40">☀️ سپێدێ</option>
-              <option value="ئێڤاری" data-i18n="book.41">🌙 ئێڤاری</option>
+              <option value="سپێدێ" data-i18n="book.40">سپێدێ</option>
+              <option value="ئێڤاری" data-i18n="book.41">ئێڤاری</option>
             </select>
           </div>
         </div>
-        <button onclick="submitBooking('institute')" id="btnSubmitInstitute" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-sm shadow-lg" data-i18n="book.42">
-          🎓 تۆمارکرنا ناڤی ل پەیمانگەها C.G.T
-        </button>
+        <button onclick="submitBooking('institute')" id="btnSubmitInstitute" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-sm shadow-lg" data-i18n="book.42">تۆمارکرنا ناڤی ل پەیمانگەها C.G.T</button>
       </div>
     </div>
   </section>
 
+  <!-- NEW: LIVE VISA STATUS CHECKER SECTION -->
+  <section data-view="track" class="view hidden max-w-4xl mx-auto px-4 py-10">
+    <div class="glass rounded-3xl p-6 sm:p-8 border border-amber-500/35 shadow-2xl space-y-5">
+      <div class="text-center space-y-1.5">
+        <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-extrabold" data-i18n="track.1">پشکنینا مەلەفێ ڤیزایێ ژ مالێ</span>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="track.2">چاڤدێرییا ڕەوشا ڤیزایا خۆ بکە</h3>
+        <p class="text-xs text-slate-400"><span data-i18n="track.3">کۆدێ مەلەفێ خۆ یێ تایبەت بنڤیسە (بۆ نموونە:</span> <span class="text-amber-400 font-bold" dir="ltr">CA-101</span><span data-i18n="track.4">) دا بزانی مەلەفێ تە گەهشتییە کیرێ</span></p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
+        <input type="text" id="trackCodeInput" placeholder="کۆدێ مەلەفی بنڤیسە (CA-101)..." dir="ltr" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3.5 text-sm text-white outline-none uppercase text-center font-bold tracking-wider" data-i18n-ph="track.5">
+        <button onclick="checkVisaStatus()" class="px-6 py-3.5 rounded-xl gold-bg text-slate-950 font-extrabold text-sm shadow-lg" data-i18n="track.6">پشکنین</button>
+      </div>
+      <div id="visaTrackResult" class="hidden max-w-xl mx-auto p-5 rounded-2xl bg-slate-900/95 border border-slate-700 space-y-2 text-center"></div>
+    </div>
+  </section>
+
   <!-- SECTION 4: 200-QUESTION SELECTABLE LANGUAGE EXAM -->
-  <section id="exam-section" class="max-w-4xl mx-auto px-4 py-8">
+  <section data-view="exam" class="view hidden max-w-4xl mx-auto px-4 py-8">
     <div class="glass rounded-3xl p-6 sm:p-8 border border-amber-500/30 shadow-2xl space-y-6">
       <div class="border-b border-slate-800 pb-4">
         <h3 class="text-xl sm:text-2xl font-extrabold text-white">📝 ئەزموونا فەرمی یا دیارکرنا ئاستێ زمانی (C.G.T Exam)</h3>
@@ -527,6 +515,7 @@
       <div id="activeExamBox" class="hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 px-4 py-3 rounded-xl border border-slate-800">
           <span id="activeExamHeader" class="text-xs sm:text-sm font-extrabold text-amber-400"></span>
+          <a href="#/register" class="px-5 py-2.5 rounded-xl gold-bg text-slate-950 text-xs font-extrabold" data-i18n="n.exam.register">ناڤێ خۆ تۆمار بکە</a>
           <button onclick="closeExamBox()" class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">✕ داخستن</button>
         </div>
         <div id="examContainer" class="space-y-4 max-h-[550px] overflow-y-auto pr-1"></div>
@@ -547,10 +536,10 @@
   </section>
 
   <!-- NEW: UNIFIED SUPPORT, INQUIRIES & FEEDBACK BOX -->
-  <section id="feedback-section" class="max-w-4xl mx-auto px-4 py-10">
+  <section data-view="contact" class="view hidden max-w-4xl mx-auto px-4 py-10 ">
     <div class="glass rounded-3xl p-6 sm:p-8 border border-slate-800 space-y-5">
       <div class="text-center space-y-1">
-        <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="contact.1">💬 پەیوەندی، پرسیار و تێبینی</h3>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="contact.1">پەیوەندی، پرسیار و تێبینی</h3>
         <p class="text-xs text-slate-400" data-i18n="contact.2">هەر پرسیار، پێشنیار یان تێبینیەکا تە هەبیت ل ڤێرە بنڤیسە، ڕاستەوخۆ دگەهیتە دەف ڕێڤەبەریێ</p>
       </div>
       <div id="msgSpamAlert" class="hidden p-3.5 rounded-xl bg-rose-950/90 border-2 border-rose-500 text-rose-200 text-xs font-bold text-center"></div>
@@ -559,47 +548,58 @@
         <input type="tel" id="msgSenderPhone" placeholder="ژمارا مۆبایلێ (0750...)" dir="ltr" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white outline-none text-right" data-i18n-ph="contact.4">
       </div>
       <textarea id="msgContent" rows="3" placeholder="پرسیار یان تێبینییا خۆ ل ڤێرە بنڤیسە..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white outline-none" data-i18n-ph="contact.5"></textarea>
-      <button onclick="submitFeedbackMessage()" id="btnSubmitMsg" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg" data-i18n="contact.6">
-        📩 هنارتنا نامەیێ بۆ ڕێڤەبەریێ
-      </button>
+      <button onclick="submitFeedbackMessage()" id="btnSubmitMsg" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg" data-i18n="contact.6">هنارتنا نامەیێ بۆ ڕێڤەبەریێ</button>
     </div>
   </section>
 
+  <!-- ABOUT PAGE -->
+  <section data-view="about" class="view hidden max-w-5xl mx-auto px-4 py-10 space-y-10">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3"><h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="menu.10">ℹ️ دەربارەی کۆمپانیایێ</h3></div>
+    <p class="text-sm sm:text-base text-slate-300 leading-loose" data-i18n="n.about.p1">CAPTAIN AHMED نڤیسینگەها گەشت و ڤیزایێ و پەیمانگەها C.G.T یا زمانانە ل دهۆکێ.</p>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <a href="#/travel" class="glass rounded-2xl border border-slate-800 card-hover p-5 flex flex-col gap-3">
+        <span class="tile-ic"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-plane"/></svg></span>
+        <span class="font-extrabold text-white text-sm sm:text-base" data-i18n="n.tile.travel.t">گەشت و ڤیزا</span>
+        <span class="text-xs text-slate-400 leading-relaxed" data-i18n="n.tile.travel.d">گروپێن گەشتێ، بلیتا فڕۆکە و ڤیزا</span>
+      </a>
+      <a href="#/germany" class="glass rounded-2xl border border-slate-800 card-hover p-5 flex flex-col gap-3">
+        <span class="tile-ic"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-briefcase"/></svg></span>
+        <span class="font-extrabold text-white text-sm sm:text-base" data-i18n="n.tile.germany.t">ئەڵمانیا و ئاوسبیلدونگ</span>
+        <span class="text-xs text-slate-400 leading-relaxed" data-i18n="n.tile.germany.d">ئاقامە، کار، خواندن و لەم شەمل</span>
+      </a>
+      <a href="#/institute" class="glass rounded-2xl border border-slate-800 card-hover p-5 flex flex-col gap-3">
+        <span class="tile-ic"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-cap"/></svg></span>
+        <span class="font-extrabold text-white text-sm sm:text-base" data-i18n="n.tile.institute.t">کۆرسێن C.G.T</span>
+        <span class="text-xs text-slate-400 leading-relaxed" data-i18n="n.tile.institute.d">ئەڵمانی، ئینگلیزی و کۆمپیوتەر</span>
+      </a>
+      <a href="#/track" class="glass rounded-2xl border border-slate-800 card-hover p-5 flex flex-col gap-3">
+        <span class="tile-ic"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-search"/></svg></span>
+        <span class="font-extrabold text-white text-sm sm:text-base" data-i18n="n.tile.track.t">پشکنینا ڤیزایێ</span>
+        <span class="text-xs text-slate-400 leading-relaxed" data-i18n="n.tile.track.d">ب کۆدێ تایبەت ڕەوشا مەلەفێ خۆ ببینە</span>
+      </a>
+    </div>
+    <div class="space-y-6 hidden" data-gallery-box><div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3"><h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="n.gallery.title">گاڵەری</h3></div><div data-gallery class="grid grid-cols-2 md:grid-cols-4 gap-3"></div></div>
+    <div class="space-y-6 hidden" data-testimonials-box><div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3"><h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="n.test.title">ڕایا کڕیارێن مە</h3></div><div data-testimonials class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6"></div></div>
+    <div class="space-y-6"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3"><h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="n.c.title">پەیوەندی و ناونیشان</h3></div><div data-contact></div></div>
+  </section>
+
+  </main>
+
   <!-- FOOTER -->
-  <footer id="about-section" class="bg-slate-950 border-t border-slate-800 py-8 px-4 text-center space-y-2">
-    <img src="assets/logo.png" alt="" class="mx-auto h-16 w-16 object-contain" onerror="this.remove()">
-    <h4 class="text-base font-extrabold text-white">CAPTAIN AHMED & C.G.T INSTITUTE</h4>
-    <p class="text-xs text-slate-400" data-i18n="footer.1">📍 تێرمینالا دهۆک یا گشتی - بەرامبەر کۆمەڵگەها تەناهی</p>
-    <p class="text-xs text-slate-300" dir="ltr">📞 0750 555 9095 | 0750 555 9094 | 0750 555 9093</p>
-    <p class="text-[11px] text-slate-500 pt-2">© 2026 Captain Ahmed Travel & C.G.T Institute.</p>
+  <footer class="bg-slate-950 border-t border-slate-800 py-10 px-4 text-center space-y-3">
+    <img src="assets/logo.png" alt="" class="mx-auto h-14 w-14 object-contain" onerror="this.remove()">
+    <h4 class="text-base font-extrabold text-white">CAPTAIN AHMED &amp; C.G.T INSTITUTE</h4>
+    <p class="text-xs text-slate-400" data-fill="address" data-i18n="footer.1">تێرمینالا دهۆک یا گشتی - بەرامبەر کۆمەڵگەها تەناهی</p>
+    <p class="text-xs text-slate-300" dir="ltr" data-fill="phones">0750 555 9095 | 0750 555 9094 | 0750 555 9093</p>
+    <p class="text-[11px] text-slate-500 pt-2">© 2026 Captain Ahmed Travel &amp; C.G.T Institute.</p>
   </footer>
-
-  <!-- PRIVATE ADMIN-ONLY LOGIN MODAL -->
-  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass max-w-md w-full rounded-2xl p-6 border border-slate-700 space-y-4 relative">
-      <button onclick="closeAuthModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white text-lg">✕</button>
-      <h3 class="text-xl font-extrabold text-white text-center">🔐 چوونا ژوور یا ڕێڤەبەریێ</h3>
-      <input type="email" id="authEmail" placeholder="Email" dir="ltr" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
-      <input type="password" id="authPassword" placeholder="Password" dir="ltr" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
-      <button onclick="handleFirebaseLogin()" class="w-full py-3 rounded-xl gold-bg text-slate-950 font-extrabold text-sm">چوونا ژوور (Admin Login)</button>
-    </div>
+  <div class="fab-wrap">
+    <a id="fabCall" href="tel:07505559095" class="fab fab-call" aria-label="Call"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-phone"/></svg></a>
+    <a id="fabWa" href="https://wa.me/9647505559095" target="_blank" rel="noopener" class="fab fab-wa" aria-label="WhatsApp"><svg class="ic " aria-hidden="true"><use href="assets/icons.svg#i-message"/></svg></a>
   </div>
-
-  <!-- HIGH-QUALITY QR CODE MODAL FOR ADMIN -->
-  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass max-w-sm w-full rounded-3xl p-6 border-2 border-amber-500/50 text-center space-y-4 relative">
-      <button onclick="document.getElementById('qrModal').classList.add('hidden')" class="absolute top-4 left-4 text-slate-400 hover:text-white text-lg">✕</button>
-      <h3 class="text-lg font-extrabold text-amber-400">📲 QR Code یێ فەرمی یێ وێبسایتی</h3>
-      <p class="text-xs text-slate-400">بۆ چاپکرنێ ل سەر کارتان، دەفتەران یان دەرگەهێ نڤیسینگەهێ ب کوالێتیا HD دابەزینە</p>
-      <div id="qrcodeCanvasBox" class="bg-white p-4 rounded-2xl inline-block mx-auto shadow-xl"></div>
-      <button onclick="downloadHighResQR()" class="w-full py-3 rounded-xl gold-bg text-slate-950 font-extrabold text-sm shadow-lg">⬇️ دابەزاندن ب کوالێتیا HD (PNG)</button>
-    </div>
-  </div>
-
-  <!-- JavaScript: plain scripts first, then the database modules -->
+  <!-- JavaScript: plain scripts first, then the database module -->
   <script src="js/ui.js"></script>
   <script src="js/exam.js"></script>
   <script type="module" src="js/app.js"></script>
-  <script type="module" src="js/admin.js"></script>
 </body>
 </html>

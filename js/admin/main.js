@@ -1,0 +1,149 @@
+// ADMIN PAGE: sign-in, who may enter, the menu (drawer) and the pages.
+import { auth, db, state, can } from "../core.js";
+import { setPersistence, browserSessionPersistence, signInWithEmailAndPassword, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { doc, getDoc, getDocs, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { store, subscribe, start, stop, onNewItem } from "./store.js";
+import { $, $$, ic, toast, beep, esc } from "./ui.js";
+import { initialSeedItems } from "./seed.js";
+
+// id, icon, title, who may open it (null = everyone signed in, "owner" = owner only, otherwise a permission), file, group
+const PAGES = [
+  ["overview", "chart", "ئامار", null, "data", 0],
+  ["bookings", "plane", "حجزێن گەشتێ و ڤیزایێ", "bookings", "data", 0],
+  ["registrations", "cap", "ناڤتۆمارکرنا C.G.T", "bookings", "data", 0],
+  ["visas", "visa", "مەلەفێن ڤیزایێ", "visas", "data", 0],
+  ["messages", "message", "نامە", "messages", "data", 0],
+  ["offers", "briefcase", "ئۆفەر و کۆرس", "offers", "content", 1],
+  ["testimonials", "star", "بۆچوونێن کڕیاران", "content", "content", 1],
+  ["gallery", "image", "وێنە (گاڵەری)", "content", "content", 1],
+  ["settings", "settings", "ڕێکخستنێن وێبسایتی", "owner", "content", 1],
+  ["bans", "ban", "باندکری", "bans", "manage", 2],
+  ["admins", "users", "ئەدمین و دەسەڵات", "owner", "manage", 2],
+  ["audit", "history", "مێژووی گوهۆڕینان", "owner", "manage", 2]
+].map(([id, icon, title, perm, file, group]) => ({ id, icon, title, perm, file, group }));
+const GROUPS = ["داتا و داخوازی", "ناڤەڕۆکێ وێبسایتی", "ڕێڤەبرن"];
+const allowed = (p) => p.perm === null || (p.perm === "owner" ? state.me.role === "owner" : can(p.perm));
+
+/* ---------- sign in (5 wrong tries lock the form for 5 minutes, on top of Firebase's own protection) ---------- */
+const fails = () => { try { return JSON.parse(localStorage.getItem("ca_adm_fail") || "[0,0]"); } catch { return [0, 0]; } };
+function lockLeft() {
+  const [n, ts] = fails();
+  const left = n >= 5 ? ts + 5 * 60000 - Date.now() : 0;
+  if (n >= 5 && left <= 0) localStorage.removeItem("ca_adm_fail");
+  return Math.max(0, left);
+}
+const bump = (ok) => ok ? localStorage.removeItem("ca_adm_fail") : localStorage.setItem("ca_adm_fail", JSON.stringify([fails()[0] + 1, Date.now()]));
+const loginError = (msg) => { const e = $("#loginErr"); e.textContent = msg; e.classList.remove("hidden"); };
+
+$("#loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("#loginErr").classList.add("hidden");
+  if (lockLeft()) return loginError("گەلەک هەوڵ هاتنە دان. پشتی چەند خولەکەکان دووبارە بکە.");
+  const btn = e.target.querySelector("button");
+  btn.disabled = true;
+  try {
+    await setPersistence(auth, browserSessionPersistence); // the session ends when the tab is closed
+    await signInWithEmailAndPassword(auth, $("#loginEmail").value.trim().toLowerCase(), $("#loginPass").value);
+    bump(true);
+    $("#loginPass").value = "";
+  } catch { bump(false); loginError("ئیمەیڵ، پاسوۆرد یان دەسەڵات ڕاست نینە."); }
+  finally { btn.disabled = false; }
+});
+$("#logoutBtn").addEventListener("click", () => signOut(auth));
+
+let idleTimer;
+const arm = () => { clearTimeout(idleTimer); if (state.me) idleTimer = setTimeout(() => signOut(auth), 60 * 60000); };
+["click", "keydown", "pointerdown"].forEach((ev) => document.addEventListener(ev, arm, { passive: true }));
+
+/* ---------- menu (drawer) ---------- */
+const drawer = $("#drawer"), backdrop = $("#drawerBackdrop");
+const setDrawer = (open) => { drawer.classList.toggle("open", open); backdrop.classList.toggle("open", open); };
+$("#menuBtn").addEventListener("click", () => setDrawer(true));
+$("#drawerClose").addEventListener("click", () => setDrawer(false));
+backdrop.addEventListener("click", () => setDrawer(false));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setDrawer(false); });
+
+function buildDrawer() {
+  let html = "";
+  GROUPS.forEach((g, gi) => {
+    const items = PAGES.filter((p) => p.group === gi && allowed(p));
+    if (!items.length) return;
+    html += `<div class="drawer-group">${g}</div>` + items.map((p) =>
+      `<a href="#/${p.id}" data-page="${p.id}" class="drawer-link">${ic(p.icon)}<span>${p.title}</span><span class="count hidden" data-count="${p.id}"></span></a>`).join("");
+  });
+  $("#drawerNav").innerHTML = html;
+}
+
+// red numbers next to "new" items
+const isNew = (x) => (x.status || "new") === "new";
+function updateBadges() {
+  const n = {
+    bookings: store.bookings.filter((b) => b.portal !== "institute" && isNew(b)).length,
+    registrations: store.bookings.filter((b) => b.portal === "institute" && isNew(b)).length,
+    messages: store.messages.filter(isNew).length
+  };
+  $$("[data-count]").forEach((el) => { const v = n[el.dataset.count] || 0; el.textContent = v; el.classList.toggle("hidden", !v); });
+  $("#menuDot").classList.toggle("hidden", !(n.bookings + n.registrations + n.messages));
+}
+
+/* ---------- pages ---------- */
+let cleanup = null, token = 0;
+async function route() {
+  if (!state.me) return;
+  const id = location.hash.replace(/^#\/?/, "");
+  const page = PAGES.find((p) => p.id === id && allowed(p)) || PAGES.find(allowed);
+  if (page.id !== id) { location.hash = "#/" + page.id; return; }
+  setDrawer(false);
+  $$("[data-page]").forEach((a) => a.classList.toggle("active", a.dataset.page === page.id));
+  $("#pageTitle").textContent = page.title;
+  if (cleanup) { try { cleanup(); } catch { /* ignore */ } cleanup = null; }
+  const root = $("#page");
+  root.replaceChildren();
+  root.onclick = root.onchange = root.oninput = root.onsubmit = null;
+  const mine = ++token;
+  const mod = await import(`./pages-${page.file}.js`);
+  if (mine !== token) return;
+  cleanup = mod[page.id].mount(root, state.me);
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+
+onNewItem((key, item) => {
+  toast(key === "bookings" ? `${item.portal === "institute" ? "ناڤتۆمارکرنەکا نوو" : "حجزەکا نوو"}: ${item.name}` : `نامەیەکا نوو: ${item.name}`);
+  beep();
+});
+
+/* ---------- who is signed in: only people listed (and active) in "admins" get in ---------- */
+onAuthStateChanged(auth, async (user) => {
+  stop();
+  state.me = null;
+  if (!user) { $("#appShell").classList.add("hidden"); $("#loginScreen").classList.remove("hidden"); return; }
+  let data = null;
+  try {
+    const s = await getDoc(doc(db, "admins", user.uid));
+    if (s.exists() && s.data().active === true) data = s.data();
+  } catch (e) { console.warn(e); }
+  if (!data) { await signOut(auth); loginError("ئیمەیڵ، پاسوۆرد یان دەسەڵات ڕاست نینە."); return; }
+  state.me = { uid: user.uid, email: user.email, role: data.role === "owner" ? "owner" : "admin", perms: data.perms || {} };
+  $("#loginScreen").classList.add("hidden");
+  $("#appShell").classList.remove("hidden");
+  $("#roleBadge").textContent = state.me.role === "owner" ? "OWNER" : "ADMIN";
+  $("#whoami").textContent = user.email;
+  buildDrawer();
+  start();
+  ["bookings", "messages"].forEach((k) => subscribe(k, updateBadges));
+  route();
+  arm();
+  seedIfEmpty();
+});
+
+// First sign-in on an empty database: add the sample offers (the old site did the same)
+async function seedIfEmpty() {
+  if (!can("offers") || localStorage.getItem("cgt_seeded_v1")) return;
+  try {
+    const snap = await getDocs(collection(db, "offers"));
+    if (snap.empty) for (const item of initialSeedItems) await addDoc(collection(db, "offers"), item);
+    localStorage.setItem("cgt_seeded_v1", "true");
+  } catch (e) { console.warn(e); }
+}

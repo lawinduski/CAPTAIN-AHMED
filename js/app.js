@@ -1,10 +1,14 @@
 // PUBLIC SITE: offers, booking (database + WhatsApp), messages, visa tracking.
-import { db, state, can, $, esc, nowStr, safeUrl } from "./core.js";
-import { collection, addDoc, doc, getDoc, query, orderBy, onSnapshot }
+import { db, state, $, esc, nowStr, safeUrl } from "./core.js";
+import { collection, addDoc, doc, getDoc, getDocs, query, orderBy, limit, onSnapshot }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { t, lang, initLang } from "./i18n.js";
 
-const WA_NUMBER = CA_CONFIG.whatsapp; // set in js/ui.js
+// Contact details come from the database (admin "Settings" page); these are the fallbacks.
+const DEFAULTS = { whatsapp: CA_CONFIG.whatsapp, phone1: "07505559095", phone2: "07505559094", phone3: "07505559093" };
+let settings = { ...DEFAULTS };
+const waNumber = () => String(settings.whatsapp || CA_CONFIG.whatsapp).replace(/\D/g, "");
+const safeLink = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
 const phoneOk = (p) => /^\+?[\d-]{7,18}$/.test(p.replace(/\s+/g, ""));
 
 // Device id: used by the admin to block spammers
@@ -68,7 +72,7 @@ async function saveBookingAndOpenWhatsApp(data, whatsappWindow) {
   // The staff read WhatsApp messages in Kurdish, so this text is always Kurdish.
   const title = data.portal === "institute" ? "دڤێت ناڤێ خۆ ل کۆرسەکێ تۆمار بکەم" : "دڤێت حجزەکێ بکەم";
   const text = `سڵاڤ 👋\n${title}\n\n👤 ناڤ: ${data.name}\n📞 مۆبایل: ${data.phone}\n📌 خزمەتگوزاری: ${data.serviceLabel}\n📝 وردەکاری: ${data.details}`;
-  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+  const url = `https://wa.me/${waNumber()}?text=${encodeURIComponent(text)}`;
   if (whatsappWindow) whatsappWindow.location.href = url; else window.location.href = url;
 }
 
@@ -126,7 +130,7 @@ window.submitFeedbackMessage = async () => {
   try {
     await addDoc(collection(db, "messages"), {
       name, phone: phone.replace(/\s+/g, "") || "بێ ژمارە", content: content.slice(0, 1000),
-      deviceId, submittedAt: nowStr(), createdAt: Date.now()
+      deviceId, submittedAt: nowStr(), createdAt: Date.now(), status: "new"
     });
   } catch { return alert(t("js.save_failed")); }
   ["msgSenderName", "msgSenderPhone", "msgContent"].forEach((id) => { $(id).value = ""; });
@@ -186,37 +190,101 @@ function offerCard(id, item) {
             : `<span class="text-lg font-extrabold text-amber-400">${esc(item.price)}</span>`}</div>
           <button data-book="${portal}" data-title="${esc(item.title)}" class="px-3.5 py-2 rounded-xl gold-bg text-slate-950 font-extrabold text-xs">${esc(t("js.book"))}</button>
         </div>
-        ${can("offers") ? `
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <button data-offer-edit="${esc(id)}" class="py-1.5 rounded-lg bg-sky-500/20 text-sky-400 text-xs font-bold">✏️ دەستکاری</button>
-            <button data-offer-del="${esc(id)}" class="py-1.5 rounded-lg bg-rose-500/20 text-rose-400 text-xs font-bold">🗑️ ژێبرن</button>
-          </div>` : ""}
       </div>
     </div>`;
+}
+
+let homeFilter = "all"; // "all" | "travel" | "institute"
+const slide = (id, item) => `<div class="hitem">${offerCard(id, item)}</div>`;
+function renderHome(all = Object.entries(state.offers).sort((x, y) => (y[1].createdAt || 0) - (x[1].createdAt || 0))) {
+  const type = (o) => (o.category === "travel" ? "travel" : "institute");
+  const featured = all.filter(([, o]) => homeFilter === "all" || type(o) === homeFilter).slice(0, 10);
+  $("featuredGrid").innerHTML = featured.length ? featured.map(([id, o]) => slide(id, o)).join("")
+    : `<p class="text-xs text-slate-400 py-6 px-2">${esc(t("js.no_offers"))}</p>`;
+  const discounted = all.filter(([, o]) => o.discountPrice && String(o.discountPrice).trim()).slice(0, 10);
+  $("discountGrid").innerHTML = discounted.map(([id, o]) => slide(id, o)).join("");
+  $("discountBox").classList.toggle("hidden", !discounted.length);
+  $("featuredBox").classList.toggle("hidden", all.length === 0);
 }
 
 function renderOffers() {
   const grids = { travel: $("travelGrid"), institute: $("instituteGrid") };
   const html = { travel: "", institute: "" };
-  Object.entries(state.offers).forEach(([id, item]) => { html[item.category === "travel" ? "travel" : "institute"] += offerCard(id, item); });
+  const all = Object.entries(state.offers).sort((x, y) => (y[1].createdAt || 0) - (x[1].createdAt || 0));
+  all.forEach(([id, item]) => { html[item.category === "travel" ? "travel" : "institute"] += offerCard(id, item); });
   for (const k of ["travel", "institute"]) {
     grids[k].innerHTML = html[k] || `<p class="text-xs text-slate-400 col-span-full text-center py-6">${esc(t("js.no_offers"))}</p>`;
   }
+  renderHome(all);
 }
 
 document.addEventListener("click", (e) => {
+  const chip = e.target.closest("[data-chip]");
+  if (chip) {
+    homeFilter = chip.dataset.chip;
+    document.querySelectorAll("[data-chip]").forEach((c) => c.classList.toggle("active", c === chip));
+    return renderHome();
+  }
   const book = e.target.closest("[data-book]");
-  if (book) return openBookingWithCard(book.dataset.book, book.dataset.title);
-  const edit = e.target.closest("[data-offer-edit]");
-  if (edit) return window.editFirestoreItem?.(edit.dataset.offerEdit);
-  const del = e.target.closest("[data-offer-del]");
-  if (del) window.deleteFirestoreItem?.(del.dataset.offerDel);
+  if (book) openBookingWithCard(book.dataset.book, book.dataset.title);
 });
 
-document.addEventListener("ca-session", renderOffers); // admin signed in or out
 document.addEventListener("langchange", renderOffers);
 
+/* ---------------- contact details, testimonials, gallery ---------------- */
+const icon = (n, c = "") => `<svg class="ic ${c}" aria-hidden="true"><use href="assets/icons.svg#i-${n}"/></svg>`;
+
+function renderContact() {
+  const L = lang();
+  const phones = [settings.phone1, settings.phone2, settings.phone3].filter(Boolean);
+  const address = settings[`address_${L}`] || settings.address_ku || t("footer.1");
+  const hours = settings[`hours_${L}`] || settings.hours_ku || "";
+  const map = safeLink(settings.mapsUrl);
+  const socials = [["facebook", "Facebook"], ["instagram", "Instagram"], ["tiktok", "TikTok"], ["telegram", "Telegram"]].filter(([k]) => safeLink(settings[k]));
+  const box = (ic, label, body) => `<div class="glass rounded-2xl border border-slate-800 p-4 flex gap-3 items-start"><span class="tile-ic sm">${icon(ic)}</span><div class="min-w-0 space-y-1"><div class="text-[11px] font-bold text-slate-400">${esc(label)}</div>${body}</div></div>`;
+  const btn = "px-4 py-2.5 rounded-xl font-extrabold text-xs inline-flex items-center gap-2";
+  const html = `
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      ${box("phone", t("n.c.call"), phones.map((p) => `<a href="tel:${esc(p)}" dir="ltr" class="block text-white font-extrabold text-sm">${esc(p)}</a>`).join(""))}
+      ${box("pin", t("n.c.address"), `<p class="text-sm text-white font-bold leading-relaxed">${esc(address)}</p>`)}
+      ${hours ? box("clock", t("n.c.hours"), `<p class="text-sm text-white font-bold leading-relaxed">${esc(hours)}</p>`) : ""}
+      ${socials.length ? box("link", t("n.c.social"), `<div class="flex flex-wrap gap-2">${socials.map(([k, n]) => `<a href="${esc(safeLink(settings[k]))}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-amber-400 text-xs font-bold">${n}</a>`).join("")}</div>`) : ""}
+    </div>
+    <div class="flex flex-wrap gap-3 pt-4">
+      <a href="https://wa.me/${esc(waNumber())}" target="_blank" rel="noopener" class="${btn} bg-emerald-600 hover:bg-emerald-500 text-white">${icon("message")}${esc(t("n.c.wa"))}</a>
+      ${phones[0] ? `<a href="tel:${esc(phones[0])}" class="${btn} gold-bg text-slate-950">${icon("phone")}${esc(t("n.c.call"))}</a>` : ""}
+      ${map ? `<a href="${esc(map)}" target="_blank" rel="noopener" class="${btn} bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white">${icon("pin")}${esc(t("n.c.map"))}</a>` : ""}
+    </div>`;
+  document.querySelectorAll("[data-contact]").forEach((el) => { el.innerHTML = html; });
+  document.querySelectorAll('[data-fill="phones"]').forEach((el) => { el.textContent = phones.join(" | "); });
+  document.querySelectorAll('[data-fill="address"]').forEach((el) => { el.textContent = address; });
+  if (phones[0]) $("fabCall").href = "tel:" + phones[0];
+  $("fabWa").href = "https://wa.me/" + waNumber();
+}
+
+let testimonials = [], gallery = [];
+function renderContent() {
+  document.querySelectorAll("[data-testimonials]").forEach((el) => {
+    el.innerHTML = testimonials.map((x) => `<figure class="glass rounded-2xl border border-slate-800 p-5 space-y-3"><blockquote class="text-sm text-slate-200 leading-relaxed">${esc(x.text)}</blockquote><figcaption class="text-xs font-extrabold text-amber-400">${esc(x.name)}</figcaption></figure>`).join("");
+  });
+  document.querySelectorAll("[data-testimonials-box]").forEach((el) => el.classList.toggle("hidden", !testimonials.length));
+  document.querySelectorAll("[data-gallery]").forEach((el) => {
+    el.innerHTML = gallery.map((x) => `<img src="${esc(safeUrl(x.image))}" alt="${esc(x.caption || "")}" loading="lazy" class="w-full h-36 sm:h-44 object-cover rounded-2xl border border-slate-800">`).join("");
+  });
+  document.querySelectorAll("[data-gallery-box]").forEach((el) => el.classList.toggle("hidden", !gallery.length));
+}
+const loadList = (name, n) => getDocs(query(collection(db, name), orderBy("createdAt", "desc"), limit(n))).then((s) => s.docs.map((d) => d.data())).catch(() => []);
+
+document.addEventListener("langchange", renderContact);
+
 await initLang();
+renderContact();
+onSnapshot(doc(db, "settings", "site"), (s) => {
+  settings = { ...DEFAULTS, ...(s.exists() ? s.data() : {}) };
+  CA_CONFIG.whatsapp = waNumber(); // the exam page uses it too
+  renderContact();
+}, (err) => console.warn("settings:", err.code));
+Promise.all([loadList("testimonials", 6), loadList("gallery", 12)]).then(([tt, gg]) => { testimonials = tt; gallery = gg; renderContent(); });
 onSnapshot(query(collection(db, "offers"), orderBy("createdAt", "desc")), (snapshot) => {
   state.offers = {};
   snapshot.forEach((d) => { state.offers[d.id] = d.data(); });

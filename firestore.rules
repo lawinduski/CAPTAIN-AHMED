@@ -4,7 +4,7 @@ service cloud.firestore {
 
     // ---------- who is who ----------
     // Every owner/admin has one document in "admins" (document id = their login UID).
-    // role: "owner" or "admin" | active: true/false | perms: offers, bookings, visas, messages, bans
+    // role: "owner" or "admin" | active: true/false | perms: offers, bookings, visas, messages, content, bans
     function signedIn() { return request.auth != null; }
     function adminDoc() { return get(/databases/$(database)/documents/admins/$(request.auth.uid)).data; }
     function isActive() {
@@ -15,6 +15,7 @@ service cloud.firestore {
     function isOwner() { return isActive() && adminDoc().role == 'owner'; }
     function can(p) { return isOwner() || (isActive() && adminDoc().perms.get(p, false) == true); }
     function text(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function onlyChanges(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
 
     // ---------- owner + admins ----------
     // Only the owner changes this list, never his own record, and the dashboard can only create role "admin".
@@ -26,11 +27,11 @@ service cloud.firestore {
       allow delete: if isOwner() && request.auth.uid != uid && resource.data.role == 'admin';
     }
 
-    // ---------- public offers (travel groups and courses) ----------
-    match /offers/{id} {
-      allow read: if true;
-      allow create, update, delete: if can('offers');
-    }
+    // ---------- website content (everyone reads, only permitted staff write) ----------
+    match /settings/{id}     { allow read: if true; allow write: if isOwner(); }
+    match /offers/{id}       { allow read: if true; allow write: if can('offers'); }
+    match /testimonials/{id} { allow read: if true; allow write: if can('content'); }
+    match /gallery/{id}      { allow read: if true; allow write: if can('content'); }
 
     // ---------- bookings and registrations: anyone can SEND, only staff can read ----------
     match /bookings/{id} {
@@ -45,29 +46,38 @@ service cloud.firestore {
         && request.resource.data.createdAt is number
         && request.resource.data.status == 'new';
       allow read, delete: if can('bookings');
-      allow update: if can('bookings')
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
-        && request.resource.data.status in ['new', 'contacted', 'done', 'rejected'];
+      allow update: if can('bookings') && onlyChanges(['status', 'adminNote'])
+        && request.resource.data.status in ['new', 'contacted', 'done', 'rejected']
+        && text(request.resource.data.get('adminNote', ''), 0, 500);
     }
 
     // ---------- contact messages ----------
     match /messages/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['name', 'phone', 'content', 'deviceId', 'submittedAt', 'createdAt'])
+      allow create: if request.resource.data.keys().hasOnly(['name', 'phone', 'content', 'deviceId', 'submittedAt', 'createdAt', 'status'])
         && text(request.resource.data.name, 2, 80)
         && text(request.resource.data.phone, 0, 20)
         && text(request.resource.data.content, 2, 1000)
         && text(request.resource.data.deviceId, 0, 30)
         && text(request.resource.data.submittedAt, 0, 40)
-        && request.resource.data.createdAt is number;
+        && request.resource.data.createdAt is number
+        && request.resource.data.status == 'new';
       allow read, delete: if can('messages');
+      allow update: if can('messages') && onlyChanges(['status']) && request.resource.data.status in ['new', 'read'];
     }
 
     // ---------- visa files ----------
-    // "visas" = full record (name...) for staff only.
+    // "visas" = the full record (name, phone, age...) for staff only.
+    // A new file can only be CREATED when its code does not exist yet, so one code always belongs to one person.
     match /visas/{code} {
-      allow read, write: if can('visas');
+      allow read, update, delete: if can('visas');
+      allow create: if can('visas')
+        && request.resource.data.code == code
+        && text(request.resource.data.name, 2, 80)
+        && text(request.resource.data.phone, 7, 20)
+        && request.resource.data.age is number && request.resource.data.age >= 1 && request.resource.data.age <= 120;
     }
-    // "visa_public" = status copy for customers. One code can be opened, the list cannot be read.
+    // "visa_public" = the status copy customers can open with their code (no name, no phone, no age).
+    // One code can be opened; the list cannot be read.
     match /visa_public/{code} {
       allow get: if true;
       allow list, write: if can('visas');
