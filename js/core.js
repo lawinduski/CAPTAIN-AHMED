@@ -4,13 +4,13 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-aut
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // Public web config (it is not a secret). Your data is protected by firestore.rules.
-export const firebaseConfig = {
-  apiKey: "AIzaSyDUX0oMIwiPDdbPxSKJkjHoIcUkZQbGMBE",
-  authDomain: "captain-ahmed.firebaseapp.com",
-  projectId: "captain-ahmed",
-  storageBucket: "captain-ahmed.firebasestorage.app",
-  messagingSenderId: "168385308763",
-  appId: "1:168385308763:web:789245165da46d552c377e"
+const firebaseConfig = {
+  apiKey: "AIzaSyAo7CdX54bvggh-gLCdzp0BDWomDjxJ8_Q",
+  authDomain: "ahmedduski-b971f.firebaseapp.com",
+  projectId: "ahmedduski-b971f",
+  storageBucket: "ahmedduski-b971f.firebasestorage.app",
+  messagingSenderId: "903741694598",
+  appId: "1:903741694598:web:2d8176d866af921b09a707"
 };
 
 export const app = initializeApp(firebaseConfig);
