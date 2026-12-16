@@ -4,7 +4,7 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-aut
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // Public web config (it is not a secret). Your data is protected by firestore.rules.
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyAo7CdX54bvggh-gLCdzp0BDWomDjxJ8_Q",
   authDomain: "ahmedduski-b971f.firebaseapp.com",
   projectId: "ahmedduski-b971f",
