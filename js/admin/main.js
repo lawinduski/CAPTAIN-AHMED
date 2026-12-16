@@ -34,7 +34,24 @@ function lockLeft() {
   return Math.max(0, left);
 }
 const bump = (ok) => ok ? localStorage.removeItem("ca_adm_fail") : localStorage.setItem("ca_adm_fail", JSON.stringify([fails()[0] + 1, Date.now()]));
-const loginError = (msg) => { const e = $("#loginErr"); e.textContent = msg; e.classList.remove("hidden"); };
+const loginError = (msg, detail = "") => {
+  const e = $("#loginErr");
+  e.innerHTML = esc(msg) + (detail ? `<span dir="ltr" class="block mt-1.5 text-[11px] text-slate-400 font-mono break-all text-start">${esc(detail)}</span>` : "");
+  e.classList.remove("hidden");
+};
+// What a sign-in error code means (shown to whoever is trying to sign in, to make set-up problems easy to find)
+const HINTS = {
+  "auth/invalid-credential": "ئیمەیڵ یان پاسوۆرد خەلەتە، یان ئەڤ هەژمارە ل ڤی پڕۆژەیێ Firebase نینە. پشتڕاست بە کو firebaseConfig ل js/core.js هەمان پڕۆژەیە.",
+  "auth/wrong-password": "پاسوۆرد خەلەتە.",
+  "auth/user-not-found": "ئەڤ هەژمارە ل ڤی پڕۆژەیێ Firebase نینە (firebaseConfig ل js/core.js بپشکنە).",
+  "auth/invalid-email": "ئیمەیڵ ب شێوەیەکێ ڕاست نەهاتیە نڤیسین.",
+  "auth/operation-not-allowed": "Email/Password ل Firebase ← Authentication ← Sign-in method نەهاتیە چالاککرن.",
+  "auth/api-key-not-valid.-please-pass-a-valid-api-key.": "apiKey ل js/core.js خەلەتە.",
+  "auth/invalid-api-key": "apiKey ل js/core.js خەلەتە.",
+  "auth/network-request-failed": "ئینتەرنێت نینە یان بلۆک کریە.",
+  "auth/too-many-requests": "گەلەک هەوڵ هاتنە دان؛ پشتی چەند خولەکەکان دووبارە بکە.",
+  "auth/user-disabled": "ئەڤ هەژمارە ل Firebase هاتیە ڕاگرتن."
+};
 
 $("#loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -47,7 +64,7 @@ $("#loginForm").addEventListener("submit", async (e) => {
     await signInWithEmailAndPassword(auth, $("#loginEmail").value.trim().toLowerCase(), $("#loginPass").value);
     bump(true);
     $("#loginPass").value = "";
-  } catch { bump(false); loginError("ئیمەیڵ، پاسوۆرد یان دەسەڵات ڕاست نینە."); }
+  } catch (err) { bump(false); loginError(HINTS[err.code] || "چوونە ژوور سەرنەکەفت.", err.code || String(err.message || err)); }
   finally { btn.disabled = false; }
 });
 $("#logoutBtn").addEventListener("click", () => signOut(auth));
@@ -119,12 +136,18 @@ onAuthStateChanged(auth, async (user) => {
   stop();
   state.me = null;
   if (!user) { $("#appShell").classList.add("hidden"); $("#loginScreen").classList.remove("hidden"); return; }
-  let data = null;
+  let data = null, why = "", detail = "";
   try {
     const s = await getDoc(doc(db, "admins", user.uid));
-    if (s.exists() && s.data().active === true) data = s.data();
-  } catch (e) { console.warn(e); }
-  if (!data) { await signOut(auth); loginError("ئیمەیڵ، پاسوۆرد یان دەسەڵات ڕاست نینە."); return; }
+    if (!s.exists()) { why = `ئیمەیڵ و پاسوۆرد ڕاستن، بەلێ ل Firestore ← admins دۆکیومێنتەک ب ڤی Document ID نینە. ناڤێ دۆکیومێنتی دڤێت ب تەمامی ئەڤە بیت:`; detail = user.uid; }
+    else if (s.data().active !== true) { why = "دۆکیومێنت هەیە، بەلێ خانەیا active دڤێت ب جۆرێ boolean و ب نرخێ true بیت (نە نڤیسین)."; detail = `active = ${JSON.stringify(s.data().active)}`; }
+    else data = s.data();
+  } catch (e) {
+    console.warn(e);
+    why = e.code === "permission-denied" ? "Firestore Rules نەهاتینە Publish (یان فایلا firestore.rules یا دروست نەهاتیە دانان)." : "خواندنا داتابەیسێ سەرنەکەفت: Firestore Database دڤێت هاتبیتە دروستکرن و firebaseConfig دڤێت یێ هەمان پڕۆژەیێ بیت.";
+    detail = e.code || String(e.message || e);
+  }
+  if (!data) { await signOut(auth); loginError(why, detail); return; }
   state.me = { uid: user.uid, email: user.email, role: data.role === "owner" ? "owner" : "admin", perms: data.perms || {} };
   $("#loginScreen").classList.add("hidden");
   $("#appShell").classList.remove("hidden");
