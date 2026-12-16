@@ -1,6 +1,6 @@
 // ADMIN PAGE: sign-in, who may enter, the menu (drawer) and the pages.
-import { auth, db, state, can } from "../core.js";
-import { setPersistence, browserSessionPersistence, signInWithEmailAndPassword, onAuthStateChanged, signOut }
+import { auth, db, state, can, firebaseConfig } from "../core.js";
+import { setPersistence, browserSessionPersistence, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { doc, getDoc, getDocs, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { store, subscribe, start, stop, onNewItem } from "./store.js";
@@ -34,14 +34,16 @@ function lockLeft() {
   return Math.max(0, left);
 }
 const bump = (ok) => ok ? localStorage.removeItem("ca_adm_fail") : localStorage.setItem("ca_adm_fail", JSON.stringify([fails()[0] + 1, Date.now()]));
-const loginError = (msg, detail = "") => {
+const loginError = (msg, detail = "", good = false) => {
   const e = $("#loginErr");
+  e.classList.toggle("text-rose-400", !good);
+  e.classList.toggle("text-emerald-400", good);
   e.innerHTML = esc(msg) + (detail ? `<span dir="ltr" class="block mt-1.5 text-[11px] text-slate-400 font-mono break-all text-start">${esc(detail)}</span>` : "");
   e.classList.remove("hidden");
 };
 // What a sign-in error code means (shown to whoever is trying to sign in, to make set-up problems easy to find)
 const HINTS = {
-  "auth/invalid-credential": "ئیمەیڵ یان پاسوۆرد خەلەتە، یان ئەڤ هەژمارە ل ڤی پڕۆژەیێ Firebase نینە. پشتڕاست بە کو firebaseConfig ل js/core.js هەمان پڕۆژەیە.",
+  "auth/invalid-credential": "ئیمەیڵ یان پاسوۆرد ل ڤی پڕۆژەیێ Firebase ڕاست نینە. دوگمەیا «پاسوۆرد بیرکرییە؟» بکە دا پاسوۆردەکێ نوو دانێی، و ناڤێ پڕۆژەی ل خوارێ ب یێ Firebase Console بەراورد بکە.",
   "auth/wrong-password": "پاسوۆرد خەلەتە.",
   "auth/user-not-found": "ئەڤ هەژمارە ل ڤی پڕۆژەیێ Firebase نینە (firebaseConfig ل js/core.js بپشکنە).",
   "auth/invalid-email": "ئیمەیڵ ب شێوەیەکێ ڕاست نەهاتیە نڤیسین.",
@@ -68,6 +70,17 @@ $("#loginForm").addEventListener("submit", async (e) => {
   finally { btn.disabled = false; }
 });
 $("#logoutBtn").addEventListener("click", () => signOut(auth));
+$("#projLine").textContent = "Firebase project: " + firebaseConfig.projectId; // so you can compare it with the project in Firebase Console
+
+// Sends a "choose a new password" e-mail. If no e-mail arrives, that address has no account in THIS project.
+$("#resetBtn").addEventListener("click", async () => {
+  const email = $("#loginEmail").value.trim().toLowerCase();
+  if (!email) return loginError("ل سەرەتا ئیمەیڵێ بنڤیسە.");
+  try {
+    await sendPasswordResetEmail(auth, email);
+    loginError(`ئەگەر ئەڤ ئیمەیڵە ل پڕۆژەیا (${firebaseConfig.projectId}) هەبیت، لینکەکا دانانا پاسوۆردەکێ نوو دێ بۆ هێتە هنارتن. Spam ژی بپشکنە.`, "", true);
+  } catch (err) { loginError(HINTS[err.code] || "نەهاتە هنارتن.", err.code || String(err.message || err)); }
+});
 
 let idleTimer;
 const arm = () => { clearTimeout(idleTimer); if (state.me) idleTimer = setTimeout(() => signOut(auth), 60 * 60000); };
