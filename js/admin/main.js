@@ -61,7 +61,7 @@ $("#loginForm").addEventListener("submit", async (e) => {
   btn.disabled = true;
   try {
     await setPersistence(auth, browserSessionPersistence); // the session ends when the tab is closed
-    await signInWithEmailAndPassword(auth, $("#loginEmail").value.trim().toLowerCase(), $("#loginPass").value);
+    await signInWithEmailAndPassword(auth, $("#loginEmail").value.trim().toLowerCase(), $("#loginPass").value.trim()); // trimmed, exactly like the old site
     bump(true);
     $("#loginPass").value = "";
   } catch (err) { bump(false); loginError(HINTS[err.code] || "چوونە ژوور سەرنەکەفت.", err.code || String(err.message || err)); }

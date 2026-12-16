@@ -57,7 +57,7 @@ export const admins = {
           <button data-act="toggle" class="a-btn">${a.active === false ? "چالاککرن" : "ڕاگرتن"}</button><button data-act="del" class="a-btn danger">${ic("trash", "ic-sm")}</button></div>`}</div>`).join("");
     };
     async function addAdmin() {
-      const email = val("aMail").toLowerCase(), pass = $("#aPass").value;
+      const email = val("aMail").toLowerCase(), pass = $("#aPass").value.trim();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast("ئیمەیڵ ڕاست نینە.", "bad");
       if (pass.length < 8) return toast("پاسوۆرد دڤێت ٨ پیت یان زێدەتر بیت.", "bad");
       const perms = {};
